@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 670" width="1200" height="670" font-family="Arial, Helvetica, sans-serif">
+<title>Wiring: battery, ESC with the required capacitor, flight controller, VTX Guardian HD and VTX</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="16" y="220" width="108" height="170" rx="12" fill="#f4f6f8" stroke="#546e7a" stroke-width="2"/>
+<text x="70" y="198" font-size="20" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Battery</text>
+<text x="70" y="312" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a">2S to 6S</text>
+<rect x="252" y="220" width="108" height="300" rx="12" fill="#f4f6f8" stroke="#546e7a" stroke-width="2"/>
+<text x="306" y="198" font-size="20" text-anchor="middle" font-weight="bold" fill="#1a1a1a">ESC</text>
+<text x="306" y="400" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a">battery</text>
+<text x="306" y="422" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a">pads</text>
+<rect x="436" y="220" width="174" height="300" rx="12" fill="#e8eef7" stroke="#546e7a" stroke-width="2"/>
+<text x="523" y="198" font-size="20" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Flight controller</text>
+<rect x="716" y="220" width="232" height="300" rx="12" fill="#e6f4ea" stroke="#2e7d32" stroke-width="3"/>
+<text x="832" y="198" font-size="20" text-anchor="middle" font-weight="bold" fill="#1b5e20">VTX Guardian HD</text>
+<rect x="1052" y="220" width="132" height="300" rx="12" fill="#f3e9f7" stroke="#6a1b9a" stroke-width="2"/>
+<text x="1118" y="198" font-size="20" text-anchor="middle" font-weight="bold" fill="#1a1a1a">HD VTX</text>
+<polyline points="124,270 252,270" fill="none" stroke="#c62828" stroke-width="5"/>
+<circle cx="124" cy="270" r="6" fill="#37474f"/>
+<circle cx="252" cy="270" r="6" fill="#37474f"/>
+<polyline points="124,340 252,340" fill="none" stroke="#212121" stroke-width="5"/>
+<circle cx="124" cy="340" r="6" fill="#37474f"/>
+<circle cx="252" cy="340" r="6" fill="#37474f"/>
+<polyline points="360,270 436,270" fill="none" stroke="#c62828" stroke-width="5"/>
+<circle cx="360" cy="270" r="6" fill="#37474f"/>
+<circle cx="436" cy="270" r="6" fill="#37474f"/>
+<polyline points="360,340 436,340" fill="none" stroke="#212121" stroke-width="5"/>
+<circle cx="360" cy="340" r="6" fill="#37474f"/>
+<circle cx="436" cy="340" r="6" fill="#37474f"/>
+<polyline points="610,270 716,270" fill="none" stroke="#c62828" stroke-width="5"/>
+<circle cx="610" cy="270" r="6" fill="#37474f"/>
+<circle cx="716" cy="270" r="6" fill="#37474f"/>
+<polyline points="610,340 716,340" fill="none" stroke="#212121" stroke-width="5"/>
+<circle cx="610" cy="340" r="6" fill="#37474f"/>
+<circle cx="716" cy="340" r="6" fill="#37474f"/>
+<polyline points="610,410 716,410" fill="none" stroke="#2e7d32" stroke-width="5"/>
+<circle cx="610" cy="410" r="6" fill="#37474f"/>
+<circle cx="716" cy="410" r="6" fill="#37474f"/>
+<polygon points="675.0,410 653.0,399 653.0,421" fill="#2e7d32"/>
+<polyline points="610,480 716,480" fill="none" stroke="#1565c0" stroke-width="5"/>
+<circle cx="610" cy="480" r="6" fill="#37474f"/>
+<circle cx="716" cy="480" r="6" fill="#37474f"/>
+<polygon points="651.0,480 673.0,469 673.0,491" fill="#1565c0"/>
+<polyline points="948,270 1052,270" fill="none" stroke="#ef6c00" stroke-width="5"/>
+<circle cx="948" cy="270" r="6" fill="#37474f"/>
+<circle cx="1052" cy="270" r="6" fill="#37474f"/>
+<polyline points="948,340 1052,340" fill="none" stroke="#212121" stroke-width="5"/>
+<circle cx="948" cy="340" r="6" fill="#37474f"/>
+<circle cx="1052" cy="340" r="6" fill="#37474f"/>
+<polyline points="948,410 1052,410" fill="none" stroke="#2e7d32" stroke-width="5"/>
+<circle cx="948" cy="410" r="6" fill="#37474f"/>
+<circle cx="1052" cy="410" r="6" fill="#37474f"/>
+<polygon points="1012.0,410 990.0,399 990.0,421" fill="#2e7d32"/>
+<polyline points="948,480 1052,480" fill="none" stroke="#1565c0" stroke-width="5"/>
+<circle cx="948" cy="480" r="6" fill="#37474f"/>
+<circle cx="1052" cy="480" r="6" fill="#37474f"/>
+<polygon points="988.0,480 1010.0,469 1010.0,491" fill="#1565c0"/>
+<polyline points="188,270 188,284" fill="none" stroke="#c62828" stroke-width="4"/>
+<polyline points="188,326 188,340" fill="none" stroke="#212121" stroke-width="4"/>
+<rect x="166" y="283" width="44" height="44" rx="6" fill="#1565c0" stroke="#0d47a1" stroke-width="2"/>
+<text x="179" y="303" font-size="22" text-anchor="middle" font-weight="bold" fill="#ffffff">+</text>
+<text x="197" y="318" font-size="22" text-anchor="middle" font-weight="bold" fill="#ffffff">−</text>
+<circle cx="188" cy="270" r="7" fill="#c62828"/>
+<circle cx="188" cy="340" r="7" fill="#212121"/>
+<rect x="16" y="24" width="560" height="128" rx="12" fill="#fff3cd" stroke="#e65100" stroke-width="3"/>
+<text x="36" y="58" font-size="22" text-anchor="start" font-weight="bold" fill="#bf360c">REQUIRED: a capacitor on the ESC battery pads</text>
+<text x="36" y="88" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">Low-ESR electrolytic, 100 µF or more (470 µF is better), 50 V</text>
+<text x="36" y="114" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">+ to battery plus, − (the striped side) to battery minus</text>
+<text x="36" y="138" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">Short leads. Check the polarity: a reversed capacitor bursts.</text>
+<polyline points="188,152 188,262" fill="none" stroke="#e65100" stroke-width="3" stroke-dasharray="7 6"/>
+<text x="598" y="276" font-size="18" text-anchor="end" font-weight="bold" fill="#1a1a1a">VBAT</text>
+<text x="598" y="346" font-size="18" text-anchor="end" font-weight="bold" fill="#1a1a1a">GND</text>
+<text x="598" y="416" font-size="18" text-anchor="end" font-weight="bold" fill="#1a1a1a">UART TX</text>
+<text x="598" y="486" font-size="18" text-anchor="end" font-weight="bold" fill="#1a1a1a">UART RX</text>
+<text x="730" y="276" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">1  VBAT</text>
+<text x="730" y="346" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">2  GND</text>
+<text x="730" y="416" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">3  RX</text>
+<text x="730" y="486" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">4  TX</text>
+<text x="934" y="276" font-size="18" text-anchor="end" font-weight="bold" fill="#1a1a1a">VBAT  1</text>
+<text x="934" y="346" font-size="18" text-anchor="end" font-weight="bold" fill="#1a1a1a">GND  2</text>
+<text x="934" y="416" font-size="18" text-anchor="end" font-weight="bold" fill="#1a1a1a">TX  3</text>
+<text x="934" y="486" font-size="18" text-anchor="end" font-weight="bold" fill="#1a1a1a">RX  4</text>
+<text x="1068" y="276" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">Power</text>
+<text x="1068" y="346" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">GND</text>
+<text x="1068" y="416" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">RX</text>
+<text x="1068" y="486" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">TX</text>
+<text x="774" y="244" font-size="19" text-anchor="middle" font-weight="bold" fill="#1b5e20">IN</text>
+<text x="890" y="244" font-size="19" text-anchor="middle" font-weight="bold" fill="#1b5e20">OUT</text>
+<rect x="700" y="24" width="484" height="128" rx="12" fill="#fdecea" stroke="#c62828" stroke-width="3"/>
+<text x="720" y="58" font-size="22" text-anchor="start" font-weight="bold" fill="#b71c1c">No capacitor on the VTX side</text>
+<text x="720" y="88" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">Never add one between OUT and the VTX:</text>
+<text x="720" y="114" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">the module’s switch would have to charge it</text>
+<text x="720" y="138" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">at every switch-on.</text>
+<text x="16" y="566" font-size="19" text-anchor="start" font-weight="bold" fill="#1a1a1a">Both UART wires are required: flight controller TX to IN pin 3, flight controller RX to IN pin 4.</text>
+<text x="16" y="594" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">Pins are counted from 1. The names shown on the module are those printed on boards 0.3.0 and later.</text>
+<text x="16" y="622" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">OUT to the VTX is a straight cable. Check every wire with a multimeter before you connect the battery.</text>
+<polyline points="16,645 50,645" fill="none" stroke="#c62828" stroke-width="7"/>
+<text x="60" y="651" font-size="16" text-anchor="start" font-weight="normal" fill="#1a1a1a">battery</text>
+<polyline points="150,645 184,645" fill="none" stroke="#ef6c00" stroke-width="7"/>
+<text x="194" y="651" font-size="16" text-anchor="start" font-weight="normal" fill="#1a1a1a">switched battery</text>
+<polyline points="356,645 390,645" fill="none" stroke="#212121" stroke-width="7"/>
+<text x="400" y="651" font-size="16" text-anchor="start" font-weight="normal" fill="#1a1a1a">ground</text>
+<polyline points="480,645 514,645" fill="none" stroke="#2e7d32" stroke-width="7"/>
+<text x="524" y="651" font-size="16" text-anchor="start" font-weight="normal" fill="#1a1a1a">data: flight controller to VTX</text>
+<polyline points="790,645 824,645" fill="none" stroke="#1565c0" stroke-width="7"/>
+<text x="834" y="651" font-size="16" text-anchor="start" font-weight="normal" fill="#1a1a1a">data: to the flight controller</text>
+</svg>

@@ -1,125 +1,356 @@
-# VTX Guardian HD: releases
+# VTX Guardian HD
 
-VTX Guardian HD is a small module that sits in line between an INAV flight controller and a digital HD VTX (Caddx Walksnail / Ascent). It switches the VTX supply on when the aircraft arms and off 5 s after it disarms; a button switches it by hand.
+VTX Guardian HD is a small module that sits in line between a flight controller running stock **INAV** or **Betaflight** and a digital HD VTX. It **switches the VTX supply on when the aircraft arms and off 5 s after it disarms**, and a button switches it on and off by hand. The UART passes straight through, so the OSD keeps working.
 
-This repository holds the downloads: the module's firmware, the command-line program (`vtx-guardian-hd-cli`) and the window (`vtx-guardian-hd-gui`). The two programs do the same: they update the module and set its behaviour, through the UART the module already has, so no programmer is needed. They are separate downloads: take the one you prefer, or both.
+<p align="center">
+  <img src="images/module.png" alt="VTX Guardian HD: the IN connector for the flight controller, the OUT connector for the VTX, the button and the status LED" width="100%">
+</p>
 
-## Downloads
+*3D render of hardware 0.4.0. Boards of revisions 0.1.0 and 0.2.0 are larger (30 × 20 mm). The revision is printed on the bottom of the board.*
 
-Everything is under [Releases](https://github.com/ericogr/vtx-guardian-hd-release/releases).
+This repository holds the user guide and the downloads: the module's firmware and the two programs that configure and update it.
 
-| Release | Files |
+| I want to... | Go to |
 | :--- | :--- |
-| `cli-v<version>` | `vtx-guardian-hd-cli-<platform>` (with `.exe` on Windows) and `SHA256SUMS`. Platforms: `linux-x86_64`, `linux-aarch64`, `macos-x86_64`, `macos-aarch64`, `windows-x86_64`, `windows-aarch64` |
-| `gui-v<version>` | `vtx-guardian-hd-gui-<platform>` (with `.exe` on Windows) and `SHA256SUMS`. The same platforms as the CLI |
-| `firmware-v<version>` | `firmware.zip`, with the update file `vtx-guardian-hd-<hardware>.vgfw` (today `vtx-guardian-hd-hw000.vgfw`, for hardware 0.x) |
+| know whether my VTX and battery fit | [Before you buy or connect](#before-you-buy-or-connect) |
+| wire the module | [Wiring](#wiring) |
+| understand the LED and the button | [Using the module](#using-the-module) |
+| install the configurator | [Install the programs](#install-the-programs) |
+| connect it to the computer | [Connect to the computer](#connect-to-the-computer) |
+| change how it behaves | [Configure](#configure) |
+| install new firmware | [Update the firmware](#update-the-firmware) |
+| solve a problem | [Troubleshooting](#troubleshooting) |
 
-Check a download against `SHA256SUMS` (`sha256sum -c SHA256SUMS --ignore-missing` on Linux). On Linux and macOS make the program executable with `chmod +x`. The examples below call the command-line program `vtx-guardian-hd-cli`: rename it, or put it in your `PATH`. The programs are not code-signed, so Windows and macOS may ask you to confirm before running them.
+## Before you buy or connect
 
-## Connecting
+> [!WARNING]
+> The module passes the battery voltage straight to the VTX. A VTX that takes only up to 3S is **destroyed** on 4S or more.
 
-- **Behind INAV (the usual way):** the flight controller on USB, and the module on the UART of the flight controller that has the **MSP-OSD** function (with its MSP baud at 115200). The CLI checks that INAV is not armed, reads its UARTs and puts INAV in serial passthrough towards the module.
-- **Directly:** a USB-serial adapter at 3.3 V logic levels: its TX to pin 3 of **IN**, its RX to pin 4 and GND to pin 2.
+| Rule | Limit |
+| :--- | :--- |
+| Battery | 2S to 6S, 5.5 V to 25.5 V. No high-voltage (HV) packs |
+| VTX input range | Must cover your battery, from full to empty. Read it for your own unit |
+| VTX current | At most 1.5 A at the lowest voltage you fly (watts divided by volts). Above 1 A, solder to the [wire pads](#wire-pads) |
+| Capacitance on the VTX leads | About 28 µF at most (computed). **Add no capacitor between the module and the VTX** |
+| Wires | Four: battery, ground, UART TX, UART RX (3.3 V). Nothing else goes through, **SBUS included** |
+| Capacitor on the battery | **Required**, see [Wiring](#wiring) |
+| Flight controller | INAV or Betaflight. ArduPilot is not supported |
 
-In both cases the module must be powered from the battery, with the **VTX off** (press the button if it is on): with the VTX on the module ignores the CLI.
+Betaflight support was written from its source code and tested on a computer, but **not yet on a real flight controller**.
 
-## Commands
+| VTX | Battery that fits |
+| :--- | :--- |
+| Walksnail Avatar HD Pro kit | 2S to 6S. Some units are reported to take only about 3S, and a reseller advises a separate regulator above 2S: check yours |
+| Walksnail Ascent Lite | 2S and 3S (current not known) |
+| Walksnail Avatar Nano V3 | 2S and 3S (current not known) |
+| DJI O3 Air Unit, DJI O4 Air Unit Pro | 3S to 6S (not 2S) |
+| DJI O4 Air Unit (not the Pro) | 2S and 3S (current not known) |
+
+These come from manuals and retailers. Only Walksnail units have been tried with the module. With a **DJI** unit: check its harness pin by pin (battery voltage on its UART can destroy it), leave SBUS out of the module, and note that cutting the power while it records can corrupt the file (raise `disarm-delay` if that happens).
+
+## Wiring
+
+### The capacitor is required
+
+> [!IMPORTANT]
+> **Always fit a low-ESR electrolytic capacitor of 100 µF or more (470 µF is better), rated 50 V, across the battery pads of the ESC.** It absorbs voltage spikes on the battery line that the module is not built to take alone. Without it the module can be damaged.
+
+- **Polarity:** the long lead (+) goes to battery plus, the striped side (−) to battery minus. A reversed capacitor bursts.
+- **Short leads**, soldered right at the pads, and the body held with glue or heat-shrink.
+- **Take the module's power from the flight controller**, as in the diagram. If its battery wire comes from anywhere else, solder a capacitor of the same kind **across IN pins 1 (+) and 2 (−) as well**. A capacitor there is not covered by the module's fuse or by its reverse-polarity protection.
+- **Never on the VTX side.**
+
+### Diagram
+
+<p align="center">
+  <img src="images/wiring.svg" alt="Wiring diagram: the required capacitor on the ESC battery pads; flight controller VBAT, GND, TX and RX to IN pins 1 to 4; OUT to the VTX with a straight cable" width="100%">
+</p>
+
+Disconnect the battery while you wire, and keep the **propellers off** while you test.
+
+### Flight controller to IN
+
+**Count by pin number.** The names printed on the pads changed between revisions.
+
+| IN pin | Printed on 0.3.0 and later | Printed on 0.1.0 and 0.2.0 | Connect to the flight controller |
+| :---: | :--- | :--- | :--- |
+| 1 | VBAT | VBAT | A **battery voltage** pad that can supply the VTX current (not 5 V) |
+| 2 | GND | GND | GND |
+| 3 | RX | TX | **TX** of a free UART |
+| 4 | TX | RX | **RX** of the same UART |
+
+**Both serial wires are required.** The module asks the flight controller whether it is armed (pin 4) and reads the answer (pin 3). The programs on your computer reach the module through the same two wires.
+
+### OUT to the VTX
+
+| OUT pin | Printed on 0.3.0 and later | Printed on 0.1.0 and 0.2.0 | Goes to the VTX |
+| :---: | :--- | :--- | :--- |
+| 1 | VBAT | VBAT | Power input (switched by the module) |
+| 2 | GND | GND | GND |
+| 3 | TX | RX | **RX** of the VTX |
+| 4 | RX | TX | **TX** of the VTX |
+
+Both connectors are JST-SH 1.0 mm with 4 pins, and a straight cable is used. Cable colours and pin orders differ between makers: **check every wire with a multimeter before you connect the battery.** With battery and ground swapped, the serial pins of the module, the flight controller and the VTX can be damaged.
+
+### Wire pads
+
+On the bottom of the board each connector has four wire pads, wired to the same pins. The JST contacts are rated **1 A**: for a VTX that draws more, solder the wires to the pads. Use the connector **or** the pads, never both, and fix the wires with glue or heat-shrink.
+
+<p align="center">
+  <img src="images/module-bottom.png" alt="Bottom of the board, revision 0.4.0: the wire pads of IN and OUT with their names" width="70%">
+</p>
+
+*Bottom of revision 0.4.0. On revisions 0.1.0 and 0.2.0 the pads are holes and look different. Do not solder to the two round `PROG` pads.*
+
+### Set up the flight controller
+
+On the **Ports** tab, for the UART wired to the module:
+
+| Firmware | Enable | Speed |
+| :--- | :--- | :--- |
+| INAV | **MSP-OSD** | MSP baud 115200 |
+| Betaflight | **MSP** and **VTX (MSP + DisplayPort)** | 115200 |
+
+Set up the HD OSD as you would for your VTX without the module.
+
+## Using the module
+
+At power-up the VTX is **off**.
+
+- **Arm:** the VTX switches on.
+- **Disarm:** it switches off 5 s later. Arming again within those 5 s keeps it on.
+- **Flight controller silent** (rebooting, for example): the module keeps the VTX as it is.
+- **VTX that does not talk:** if a VTX switched on by the arming says nothing to the flight controller for 30 s, the module checks the arming itself and switches it off if the aircraft is disarmed.
+
+### Button
+
+**Hold it for 2 s to switch the VTX on or off.** The LED blinks fast while you hold; **let go when the blinking stops and the LED stays steady** (lit: VTX on, dark: off). A shorter touch does nothing.
+
+Switching on by hand with the aircraft disarmed keeps the VTX on until you arm (then it follows the arming) or hold again. Switching off while armed keeps it off until the next arming.
+
+A third change within 10 s is refused and **locks the button for 30 s** (no blinking when you hold). Arming and disarming keep working.
+
+### LED
+
+The LED is lit while the VTX has power. Every 2 s it shows a code: **N flashes** with the VTX off, **N dark gaps** with it on.
+
+| VTX | N | Meaning |
+| :--- | :-: | :--- |
+| Off | 1 | No answer from the flight controller (check the [wiring](#wiring) and the [UART setup](#set-up-the-flight-controller)) |
+| Off | 2 | The flight controller answers; waiting for the arming |
+| Off | 3 | Armed, but switched off by the button |
+| On | 1 | Automatic mode |
+| On | 2 | Disarmed: about to switch off |
+| On | 3 | Flight controller silent: the VTX is kept on |
+| On | 4 | Switched on by the button |
+| On | 5 | Waiting for the VTX to talk |
+
+**Low battery:** if the pack is low when you plug it in (3.50 V a cell or less), the LED blinks 4 times a second for 5 s. The pack is judged only then; in flight, trust your OSD.
+
+## Install the programs
+
+There are two programs. They do the same things through the module's serial wires, **no programmer needed**. Install the one you prefer.
+
+- **The configurator** (`vtx-guardian-hd-gui`): a window.
+- **The command line** (`vtx-guardian-hd-cli`).
+
+> [!NOTE]
+> Download the newest release. **Configurator 0.1.0 and command line 0.2.0 are older than firmware 0.1.x:** the configurator cannot change its settings, the command line cannot export or import them and shows the button hold time under an old name (`off-presses`), and neither supports Betaflight.
+
+1. Open [**Releases**](https://github.com/ericogr/vtx-guardian-hd-release/releases) and pick the newest `gui-v...` (configurator) or `cli-v...` (command line).
+2. Download the file for your computer, and `SHA256SUMS`:
+
+   | Computer | Configurator | Command line |
+   | :--- | :--- | :--- |
+   | Windows, Intel or AMD | `vtx-guardian-hd-gui-windows-x86_64.exe` | `vtx-guardian-hd-cli-windows-x86_64.exe` |
+   | Windows on ARM | `vtx-guardian-hd-gui-windows-aarch64.exe` | `vtx-guardian-hd-cli-windows-aarch64.exe` |
+   | macOS, Apple silicon | `vtx-guardian-hd-gui-macos-aarch64` | `vtx-guardian-hd-cli-macos-aarch64` |
+   | macOS, Intel | `vtx-guardian-hd-gui-macos-x86_64` | `vtx-guardian-hd-cli-macos-x86_64` |
+   | Linux, Intel or AMD | `vtx-guardian-hd-gui-linux-x86_64` | `vtx-guardian-hd-cli-linux-x86_64` |
+   | Linux, ARM 64-bit | `vtx-guardian-hd-gui-linux-aarch64` | `vtx-guardian-hd-cli-linux-aarch64` |
+
+3. There is nothing to install: the file is the program. It is **not code-signed**, so your system may ask you to confirm before it runs.
+
+**Windows:** run the `.exe`. The command line runs from a terminal.
+
+**macOS:** in a terminal, in the folder of the download (use your file name):
 
 ```bash
-vtx-guardian-hd-cli ports                              # the USB serial ports
-vtx-guardian-hd-cli info                               # what the module is: chip uid, versions, hardware, settings, battery
-vtx-guardian-hd-cli update [--force]                   # the latest published firmware, if the module has an older one
-vtx-guardian-hd-cli update <firmware.vgfw>             # this file, always
-vtx-guardian-hd-cli config list [--advanced]           # every setting: value, default and what it takes
-vtx-guardian-hd-cli config get <name>
-vtx-guardian-hd-cli config set <name>=<value>...       # for example: disarm-delay=10 cells=4 led-code=off
-vtx-guardian-hd-cli config reset <name>... | --all     # back to the defaults
-vtx-guardian-hd-cli config calibrate --voltage 16.8    # the module learns what your multimeter reads
-vtx-guardian-hd-cli config export [<file>] [--force]   # every setting to a text file (or printed)
-vtx-guardian-hd-cli config import <file> [--dry-run]   # set the module from such a file
+chmod +x vtx-guardian-hd-gui-macos-aarch64
+xattr -d com.apple.quarantine vtx-guardian-hd-gui-macos-aarch64
+./vtx-guardian-hd-gui-macos-aarch64
 ```
 
-All of them except `ports` take these options:
+**Linux:** check the download, make it executable and run it:
+
+```bash
+sha256sum -c SHA256SUMS --ignore-missing
+chmod +x vtx-guardian-hd-gui-linux-x86_64
+./vtx-guardian-hd-gui-linux-x86_64
+```
+
+If the program cannot open the serial port, give your user access to serial ports and log in again (Debian and Ubuntu: `sudo usermod -a -G dialout $USER`; Arch: the group is `uucp`). The configurator needs X11 or Wayland and glibc 2.35 or newer; it needs no graphics card.
+
+The examples below call the command line `vtx-guardian-hd-cli`: rename your file, or use its full name.
+
+## Connect to the computer
+
+Before either way:
+
+1. **Propellers off.**
+2. **Close INAV Configurator or Betaflight Configurator** and anything else using the serial port.
+3. **Plug the battery in:** USB alone does not power the module.
+4. **VTX off** (hold the button if it is on). With the VTX on, the module ignores the computer.
+
+### Through the flight controller (the usual way)
+
+Plug the flight controller into USB. Nothing else changes in the wiring. The program finds the UART of the module, checks that the aircraft is **not armed** and puts the flight controller in serial passthrough. At the end it takes it out, which **restarts the flight controller**: its USB port goes away for a few seconds, and may come back under another name.
+
+### Directly, with a USB-serial adapter
+
+Use an adapter with **3.3 V logic**, and power the module from the battery on IN pins 1 and 2, with the capacitor across those wires.
+
+| Adapter | IN pin |
+| :--- | :---: |
+| TX | 3 |
+| RX | 4 |
+| GND | 2 (together with battery minus) |
+| 5 V or 3.3 V supply | **not connected** |
+
+## Configure
+
+Only the module's behaviour changes; the firmware stays.
+
+### With the configurator
+
+1. Choose the serial port and press **Connect**. Leave *INAV UART* empty unless the program asks you to choose a UART.
+2. The **Module** tab shows what the module is: versions, hardware, battery.
+3. On the **Settings** tab, type a value or choose a word, then press **Apply**. Nothing is written before that. **Reset all** goes back to the defaults. The same tab calibrates the battery reading and saves or loads a settings file.
+4. Press **Disconnect** when you are done.
+
+### With the command line
+
+```bash
+vtx-guardian-hd-cli ports                               # the serial ports of the computer
+vtx-guardian-hd-cli info                                # what the module is
+vtx-guardian-hd-cli config list                         # every setting, its value and what it takes
+vtx-guardian-hd-cli config get disarm-delay
+vtx-guardian-hd-cli config set disarm-delay=10 cells=4  # change one or several
+vtx-guardian-hd-cli config reset disarm-delay           # back to the default (or --all)
+vtx-guardian-hd-cli config calibrate --voltage 16.8     # what your multimeter reads on the battery
+vtx-guardian-hd-cli config export my-module.cfg         # save the settings (--force overwrites)
+vtx-guardian-hd-cli config import my-module.cfg         # load them (--dry-run only shows the changes)
+vtx-guardian-hd-cli config restart                      # newer than 0.2.0: run changes written with --no-restart
+```
 
 | Option | Does |
 | :--- | :--- |
-| `--port <PORT>` | The serial port of the module or of the flight controller. Without it, the only USB serial port is used; with several (or none) the program says so and stops. `ports` lists them |
-| `--uart <N>` | The INAV UART wired to the module. Without it, the only UART with the MSP-OSD function is used |
-| `-v`, `--verbose` | Shows what is tried and what comes of it |
-| `--keep-passthrough` | Leaves INAV in serial passthrough at the end. By default the CLI takes INAV out of it, which restarts the flight controller. INAV then stays there until it is power cycled |
+| `--port <PORT>` | The serial port of the flight controller or of the adapter. Needed when there are several |
+| `--uart <N>` | The flight controller UART wired to the module. Needed when several have the VTX function |
+| `--no-restart` | Newer than 0.2.0. On `set`, `reset`, `import` and `calibrate`: write without restarting the module |
+| `--keep-passthrough` | Leave the flight controller in passthrough at the end (until you power cycle it) |
+| `-v`, `--verbose` | Show each step |
 
-`--help` on any command lists the same. `info` and `config` do not change the firmware; `config list` prints the name, range and default of every setting.
+`--help` on any command lists the same.
 
-**Settings** need the module running its firmware, with the VTX off. The new values are stored at once and **apply at the module's next power-up**: unplug the battery and plug it in again. A setting can be given by number or by its word (`never`, `off`, `on`, `auto`, `v1`, `v2`), and the program refuses a value the module would refuse before sending it. `config calibrate` needs the module powered from the battery being measured, with the multimeter on the battery leads.
+`info` shows the firmware and bootloader versions, the chip's unique number, your hardware, why the module last restarted and how long ago, whether a change of settings is waiting, the battery voltage and cell count, and the module's own 3.3 V supply. It changes nothing.
 
-**Keep the settings in a file, or give them to another module.** `config export settings.cfg` writes every setting to a text file, one `name = value` per line, with what each takes and its default after the value; without a file name it prints them, and it refuses to overwrite a file unless you add `--force`. `config import settings.cfg` sets the module from such a file (`-` reads the standard input), and the file may name only some of the settings. The import reads and checks the whole file first, lists every problem with its line and sends nothing if there is one; it writes only what differs, and `--dry-run` says what would change and writes nothing. The file says which settings layout its values are of (`layout = 1.1`): a file of another layout major (the first number) is refused. `battery-cal` is the correction of that one module's own voltage reading, so delete its line from a file meant for other modules. As with `set`, the new values apply at the module's next power-up.
+`calibrate` needs the module powered by the battery you measure, with the multimeter on its leads.
 
-## The window
+After a change the program restarts the module so that it runs the new values. If it says they apply at the next power-up, unplug the battery and plug it in again. A settings file may name only some of the settings; `import` checks the whole file first and writes nothing if anything is wrong. The file holds `battery-cal`, the calibration of **that** module: delete the line before you load the file into another one.
 
-`vtx-guardian-hd-gui` shows the same things in a window, with the same rules as the CLI. Prepare the module and the flight controller as for the CLI (**Connecting**, above, and the start of **Update the firmware**), choose the serial port and press **Connect**; leave *INAV UART* empty unless INAV has several UARTs with the MSP-OSD function. **Disconnect** takes INAV out of passthrough, which restarts it. It has three tabs:
+### Settings
 
-- **Module:** what `info` prints, in cards.
-- **Settings:** every setting with what it takes and its default. Type a value or choose a word; nothing is written until you press **Apply**, which writes only what differs. **Reset all** (it asks first) puts every setting back to its default. As with the CLI, the new values apply at the module's next power-up.
-- **Firmware:** the version installed on the module beside the latest published one, with the button that installs it (**Reinstall** is `--force`), or a `.vgfw` file of your own.
+| Setting | Default | Takes | Does |
+| :--- | :--- | :--- | :--- |
+| `disarm-delay` | 5 s | 0 to 3600 s, or `never` | Time the VTX stays on after the disarm |
+| `on-delay` | 0 s | 0 to 60 s | Time from the arming to the VTX switching on |
+| `auto-switch` | `on` | `off`, `on` | Switch with the arming. Off: only the button switches |
+| `power-up-on` | `off` | `off`, `on` | Switch the VTX on at power-up (needs `button` on). Hold the button before you update or configure |
+| `vtx-check` | 30 s | 10 to 120 s, or `off` | Time the VTX has to talk to the flight controller |
+| `soft-start` | `on` | `off`, `on` | Ease the VTX supply in. Leave it on. Only with firmware newer than 0.1.1 |
+| `button` | `on` | `off`, `on` | The manual button |
+| `button-hold` | 2000 ms | 100 to 5000 ms | How long to hold the button |
+| `led-code` | `on` | `off`, `on` | The blink code of the LED |
+| `low-pack-alarm` | `on` | `off`, `on` | The fast blink for a low pack at power-up |
+| `cells` | `auto` | 2 to 6, or `auto` | Number of cells |
+| `cell-low` | 3500 mV | 3000 to 4000 mV | Voltage per cell at or below which the pack is low |
+| `cell-detect` | 4250 mV | 4000 to 4600 mV | Voltage per cell used to count the cells |
+| `battery-cal` | 0 | -50 to 50 per mille | Correction of the voltage reading (use `calibrate`) |
+| `status-request` | `auto` | `auto`, `v1`, `v2` | How the flight controller is asked. With Betaflight keep `auto` or `v1` |
 
-It needs no graphics card: it draws with the processor, so it opens in a virtual machine or a remote desktop. It uses the network only to ask GitHub for the list of releases, and for `firmware.zip` when you install the latest firmware. On Linux the file dialog comes from the desktop portal or `zenity`; without them, type the path in the field beside **Browse**.
+`config list --advanced` shows a few more, which rarely need a change.
 
 ## Update the firmware
 
-The update keeps the settings. Connect the flight controller to the computer by USB, connect the battery, take the propellers off, and make sure the **VTX is off**; then either let the CLI fetch the latest firmware or give it a file.
+The update **keeps your settings**. Prepare the module as in [Connect to the computer](#connect-to-the-computer), and do not unplug anything during the update.
 
-### The latest firmware, from the internet
+**With the configurator:** connect, open the **Firmware** tab and install the latest firmware (it shows the installed version beside the published one), or choose a `.vgfw` file.
+
+**With the command line:**
 
 ```bash
 vtx-guardian-hd-cli update
 ```
 
-The CLI looks up the newest `firmware-v*` release in this repository before it touches anything, so without a network nothing is done. Then it compares that version with the one the module has:
+It downloads the newest firmware of this repository (the computer needs the internet) and compares:
 
 | The module has | `update` | `update --force` |
 | :--- | :--- | :--- |
 | an older firmware, or none running (an update that was cut short) | installs the published one | installs it |
-| the same version | says it is up to date and changes nothing | installs it again |
-| a newer one (a build of your own) | says so and changes nothing | installs the published one anyway |
+| the same version | changes nothing | installs it again |
+| a newer one | changes nothing | installs the published one |
 
-To install, it downloads `firmware.zip` and takes from it the `.vgfw` of your hardware by itself, then goes on as with a file. Behind INAV it restarts the flight controller even when there is nothing to update, because it has to put it in serial passthrough to ask the module. `--force` is refused together with a file: a file is always installed.
+**Without the internet, or for a given version:** download `firmware.zip` from a `firmware-v...` release, take out the `.vgfw` for your hardware and run:
 
-The firmware of the releases is enciphered with the project's key, so it installs on the modules that come from the project; a module with another key stops with the error "the module does not take this file" and keeps its bootloader.
+```bash
+vtx-guardian-hd-cli update vtx-guardian-hd-hw000.vgfw
+```
 
-### A file
+`info` shows your hardware in its `hardware:` line, for example `0.x.x (hw000)`: use the file with that name.
 
-For no internet, or a particular version.
+If an update is cut short (battery unplugged, for example), the module waits for a new one: **just run the update again**. The released firmware is encrypted and installs only on modules that come from the project.
 
-1. Download `firmware.zip` from the latest `firmware-v*` release and take out the `.vgfw` for your hardware (`vtx-guardian-hd-cli info` shows it in its `hardware:` line, for example `0.x.x (hw000)`: take the file with that name). Give it to the CLI as it is: the CLI takes only `.vgfw` files.
-2. Prepare the module and the flight controller as above.
-3. Run:
-
-   ```bash
-   vtx-guardian-hd-cli update vtx-guardian-hd-hw000.vgfw
-   ```
-
-   Add `-v` to see each step.
-
-The CLI finds the module (behind INAV it first checks that INAV is not armed and puts it in serial passthrough), checks that the file is for your hardware before anything is erased, restarts the module into its bootloader, writes and checks the new firmware, starts it and waits until it confirms. It then takes INAV out of passthrough, which restarts the flight controller: its USB port goes away for a few seconds and comes back, perhaps under another name. The last line shows the firmware before and after.
-
-If the update is cut short (the battery unplugged, for example), the module waits in its bootloader and does not start the old firmware: run the update again.
-
-## Problems
+## Troubleshooting
 
 | What you see | What to do |
 | :--- | :--- |
-| `nothing answers on this port` | Check the wires, that the battery is connected and that the VTX is off. If an earlier attempt left INAV in its CLI, power-cycle the flight controller |
-| `the flight controller is armed` | Disarm it and take the propellers off. The CLI does not start the passthrough on an armed INAV |
-| `no UART of the flight controller has the MSP-OSD function` | Enable MSP-OSD on the UART wired to the module (INAV, Ports tab), or give it with `--uart` |
-| `INAV runs the MSP of UART N at baud index ..., not at 115200` | In INAV's Ports tab, set the MSP baud of that UART to 115200 |
-| `INAV did not leave the serial passthrough` | Power-cycle the flight controller |
-| `the module did not restart into the bootloader` | The VTX is on. Switch it off with the button and run the update again |
-| `this is not a firmware file of the module (a .vgfw)` | You gave a plain `.bin`. Use the `.vgfw` of the release |
-| `GitHub refused the request ... (HTTP 403)` or `(HTTP 429)` | GitHub limits the requests from one address. Try again in a while, or download `firmware.zip` by hand and give the `.vgfw` to `update` |
-| `cannot get ...` or `GitHub answered ...` | No network, or GitHub did not answer. The message gives the page of the releases: download `firmware.zip` there and use `update <file>` |
-| `the release has no firmware for the hardware of this module` | The latest release does not carry your hardware; the message lists what it has. Use `update <file>` with the file you have for it |
-| `the image carries the compatibility key ... another hardware revision` | The file is not for your hardware. The message names the hardware of the file and of the module; use the file of the module's |
-| A new setting does not seem to apply | Settings apply at the next power-up: unplug the battery and plug it in again |
+| The LED never lights, not even the code every 2 s (and `led-code` is on) | Check the battery on IN pins 1 and 2 and the polarity. If both are right, contact whoever supplied the module |
+| LED code: 1 flash with the VTX off, and arming does nothing | The module does not hear the flight controller. Check pins 3 and 4 (TX and RX crossed as in the table) and the [UART setup](#set-up-the-flight-controller) |
+| The button does not blink the LED | It is locked (wait 30 s), turned off with the `button` setting, or broken |
+| The LED blinks while you hold, then stops, and the VTX did not switch | You let go too early. Hold until the LED stays steady |
+| The LED blinks 4 times a second for 5 s at power-up | The battery was low when you plugged it in |
+| `cannot open <port>` | Close the configurator of the flight controller and other programs. On Linux, check the serial port permission |
+| `nothing answers on this port` | Check the wires, the battery and that the VTX is off. If an earlier attempt left the flight controller in its CLI, power cycle it |
+| `the flight controller is armed` | Disarm it and take the propellers off |
+| `no UART of the flight controller has the ... function` | Enable it on the UART wired to the module, or give that UART with `--uart` |
+| `UARTs [...] have the ... function` | Several UARTs have it: choose with `--uart` |
+| `... not at 115200` | In INAV's Ports tab, set the MSP baud of that UART to 115200 |
+| `... did not leave the serial passthrough` | Power cycle the flight controller |
+| `only INAV and Betaflight are supported`, or `... does not answer as Betaflight does` | Another firmware: connect to the module directly, with a USB-serial adapter |
+| `... is in serial passthrough but the module does not answer behind it` | Check that the VTX is off and that the UART is the one wired to the module (`--uart`) |
+| `the module did not restart into the bootloader` | The VTX is on. Hold the button to switch it off and update again |
+| `the module does not answer the settings requests` | Switch the VTX off, check the wires, or update the firmware |
+| After a change, the module does not answer | With `power-up-on` the VTX comes on at the restart: hold the button to switch it off. Otherwise unplug the battery, plug it in and run `info` |
+| `this firmware has no setting number ...` | The program is newer than the firmware: update the firmware |
+| `the module refused the value of setting ...` | The value is out of range: `config list` shows what each setting takes |
+| `the settings of the module are of layout ...` | The program and the firmware are of different ages: get the newest of both |
+| `the module is in its bootloader and has no firmware to configure` | Run the update first |
+| `the new firmware did not start` | Run the update again |
+| `this is not a firmware file of the module (a .vgfw)` | Use the `.vgfw` from `firmware.zip` |
+| `the release has no firmware for the hardware of this module` | Update with the file you have for your hardware |
+| `the module refused to write the firmware` | Contact whoever supplied the module. It still takes an update |
+| `... another hardware revision` | Use the file for your hardware |
+| `the module does not take this file` | The file does not belong to this module (another key) |
+| `GitHub refused the request ... (HTTP 403)` or `cannot get ...` | Check the internet connection (`HTTPS_PROXY` is honoured), wait a while, or download the file by hand |
+
+## Downloads
+
+| Release | Files |
+| :--- | :--- |
+| `gui-v<version>` | The configurator for each computer, and `SHA256SUMS` |
+| `cli-v<version>` | The command line for each computer, and `SHA256SUMS` |
+| `firmware-v<version>` | `firmware.zip`, with the update file `vtx-guardian-hd-<hardware>.vgfw` (today `hw000`, for hardware 0.x) |
 
 ## License
 
