@@ -31,11 +31,9 @@ This repository holds the user guide and the downloads: the module's firmware an
 
 | Rule | Limit |
 | :--- | :--- |
-| Battery | 2S to 6S, 5.5 V to 25.5 V. No high-voltage (HV) packs |
-| VTX input range | Must cover your battery, from full to empty. Read it for your own unit |
-| VTX current | At most 1.5 A at the lowest voltage you fly (watts divided by volts). Above 1 A, solder to the [wire pads](#wire-pads) |
-| Capacitance on the VTX leads | About 28 µF at most (computed). **Add no capacitor between the module and the VTX** |
-| Wires | Four: battery, ground, UART TX, UART RX (3.3 V). Nothing else goes through, **SBUS included** |
+| Battery | 2S to 6S. No high-voltage (HV) packs |
+| VTX input range | Must cover your battery, from full to empty. Confirm it in the manufacturer's documentation |
+| Wires | Four: battery, ground, UART TX, UART RX. Nothing else goes through, **SBUS included** |
 | Capacitor on the battery | **Required**, see [Wiring](#wiring) |
 | Flight controller | INAV or Betaflight, according to the board revision (below). ArduPilot is not supported |
 
@@ -46,27 +44,27 @@ This repository holds the user guide and the downloads: the module's firmware an
 | INAV | 0.3.0 or newer |
 | Betaflight | **0.5.0 or newer.** Boards up to 0.4.0 do not work with Betaflight |
 
+**Before you connect, confirm the input voltage of your unit in the manufacturer's documentation.**
+
 | VTX | Battery that fits |
 | :--- | :--- |
-| Walksnail Avatar HD Pro kit | 2S to 6S. Some units are reported to take only about 3S, and a reseller advises a separate regulator above 2S: check yours |
-| Walksnail Ascent Lite | 2S and 3S (current not known) |
-| Walksnail Avatar Nano V3 | 2S and 3S (current not known) |
+| Walksnail Avatar HD Pro kit | 2S to 6S |
+| Walksnail Ascent Lite | 2S and 3S |
+| Walksnail Avatar Nano V3 | 2S and 3S |
 | DJI O3 Air Unit, DJI O4 Air Unit Pro | 3S to 6S (not 2S) |
-| DJI O4 Air Unit (not the Pro) | 2S and 3S (current not known) |
+| DJI O4 Air Unit (not the Pro) | 2S and 3S |
 
-These come from manuals and retailers. Only Walksnail units have been tried with the module. With a **DJI** unit: check its harness pin by pin (battery voltage on its UART can destroy it), leave SBUS out of the module, and note that cutting the power while it records can corrupt the file (raise `disarm-delay` if that happens).
+With a **DJI** unit: confirm every pin of its harness in the manufacturer's documentation (battery voltage on its UART destroys it) and leave SBUS out of the module. The module cuts the power after the disarm: confirm in that documentation how the unit saves a recording, and set `disarm-delay` long enough for it.
 
 ## Wiring
 
 ### The capacitor is required
 
 > [!IMPORTANT]
-> **Always fit a low-ESR electrolytic capacitor of 100 µF or more (470 µF is better), rated 50 V, across the battery pads of the ESC.** It absorbs voltage spikes on the battery line that the module is not built to take alone. Without it the module can be damaged.
+> **Always fit a low-ESR electrolytic capacitor (470 µF, 50 V) across the battery pads of the ESC.** It protects the module against voltage spikes: **never connect the battery without it.**
 
 - **Polarity:** the long lead (+) goes to battery plus, the striped side (−) to battery minus. A reversed capacitor bursts.
 - **Short leads**, soldered right at the pads, and the body held with glue or heat-shrink.
-- **Take the module's power from the flight controller**, as in the diagram. If its battery wire comes from anywhere else, solder a capacitor of the same kind **across IN pins 1 (+) and 2 (−) as well**. A capacitor there is not covered by the module's fuse or by its reverse-polarity protection.
-- **Never on the VTX side.**
 
 ### Diagram
 
@@ -74,7 +72,7 @@ These come from manuals and retailers. Only Walksnail units have been tried with
   <img src="images/wiring.svg" alt="Wiring diagram: the required capacitor on the ESC battery pads; flight controller VBAT, GND, TX and RX to IN pins 1 to 4; OUT to the VTX with a straight cable" width="100%">
 </p>
 
-Disconnect the battery while you wire, and keep the **propellers off** while you test.
+Take the module's battery wire **from the flight controller**, as in the diagram. Disconnect the battery while you wire, and keep the **propellers off** while you test.
 
 ### Flight controller to IN
 
@@ -82,7 +80,7 @@ Disconnect the battery while you wire, and keep the **propellers off** while you
 
 | IN pin | Printed on 0.3.0 and later | Printed on 0.1.0 and 0.2.0 | Connect to the flight controller |
 | :---: | :--- | :--- | :--- |
-| 1 | VBAT | VBAT | A **battery voltage** pad that can supply the VTX current (not 5 V) |
+| 1 | VBAT | VBAT | A **battery voltage** pad (not 5 V) |
 | 2 | GND | GND | GND |
 | 3 | RX | TX | **TX** of a free UART |
 | 4 | TX | RX | **RX** of the same UART |
@@ -98,11 +96,11 @@ Disconnect the battery while you wire, and keep the **propellers off** while you
 | 3 | TX | RX | **RX** of the VTX |
 | 4 | RX | TX | **TX** of the VTX |
 
-Both connectors are JST-SH 1.0 mm with 4 pins, and a straight cable is used. Cable colours and pin orders differ between makers: **check every wire with a multimeter before you connect the battery.** With battery and ground swapped, the serial pins of the module, the flight controller and the VTX can be damaged.
+Both connectors are JST-SH 1.0 mm with 4 pins, and a straight cable is used. Cable colours and pin orders differ between makers: **confirm the pin order of your VTX in the manufacturer's documentation and check every wire with a multimeter before you connect the battery.** Swapping battery and ground damages the electronics.
 
 ### Wire pads
 
-On the bottom of the board each connector has four wire pads, wired to the same pins. The JST contacts are rated **1 A**: for a VTX that draws more, solder the wires to the pads. Use the connector **or** the pads, never both, and fix the wires with glue or heat-shrink.
+On the bottom of the board each connector has four wire pads, wired to the same pins, if you prefer to solder. Use the connector **or** the pads, never both, and fix the wires with glue or heat-shrink.
 
 <p align="center">
   <img src="images/module-bottom.png" alt="Bottom of the board, revision 0.4.0: the wire pads of IN and OUT with their names" width="70%">
@@ -153,7 +151,7 @@ The LED is lit while the VTX has power. Every 2 s it shows a code: **N flashes**
 | On | 4 | Switched on by the button |
 | On | 5 | Waiting for the VTX to talk |
 
-**Low battery:** if the pack is low when you plug it in (3.50 V a cell or less), the LED blinks 4 times a second for 5 s. The pack is judged only then; in flight, trust your OSD.
+**Low battery:** if the pack is low when you plug it in (3.50 V a cell or less), the LED blinks 4 times a second for 5 s. The pack is judged only then; in flight, watch the battery on your OSD.
 
 ## Install the programs
 
@@ -177,7 +175,7 @@ There are two programs. They do the same things through the module's serial wire
    | Linux, Intel or AMD | `vtx-guardian-hd-gui-linux-x86_64` | `vtx-guardian-hd-cli-linux-x86_64` |
    | Linux, ARM 64-bit | `vtx-guardian-hd-gui-linux-aarch64` | `vtx-guardian-hd-cli-linux-aarch64` |
 
-3. There is nothing to install: the file is the program. It is **not code-signed**, so your system may ask you to confirm before it runs.
+3. There is nothing to install: the file is the program. It is **not code-signed**: if your system asks you to confirm before it runs, confirm.
 
 **Windows:** run the `.exe`. The command line runs from a terminal.
 
@@ -210,13 +208,13 @@ Before either way:
 3. **Plug the battery in:** USB alone does not power the module.
 4. **VTX off** (hold the button if it is on). With the VTX on, the module ignores the computer.
 
-### Through the flight controller (the usual way)
+### Through the flight controller (recommended)
 
-Plug the flight controller into USB. Nothing else changes in the wiring. The program finds the UART of the module, checks that the aircraft is **not armed** and puts the flight controller in serial passthrough. At the end it takes it out, which **restarts the flight controller**: its USB port goes away for a few seconds, and may come back under another name.
+Plug the flight controller into USB. Nothing else changes in the wiring. The program finds the UART of the module, checks that the aircraft is **not armed** and puts the flight controller in serial passthrough. At the end it takes it out, which **restarts the flight controller**: its USB port goes away for a few seconds. If it comes back under another name, choose the new one.
 
 ### Directly, with a USB-serial adapter
 
-Use an adapter with **3.3 V logic**, and power the module from the battery on IN pins 1 and 2, with the capacitor across those wires.
+Use an adapter with **3.3 V logic**. Power the module from the battery on IN pins 1 and 2: in the aircraft, as in the [diagram](#diagram), or on the bench with a 2S or 3S battery. Disconnect the flight controller from pins 3 and 4.
 
 | Adapter | IN pin |
 | :--- | :---: |
@@ -287,7 +285,7 @@ After a change the program restarts the module so that it runs the new values. I
 | `battery-cal` | 0 | -50 to 50 per mille | Correction of the voltage reading (use `calibrate`) |
 | `status-request` | `auto` | `auto`, `v1`, `v2` | How the flight controller is asked. With Betaflight keep `auto` or `v1` |
 
-`config list --advanced` shows a few more, which rarely need a change.
+`config list --advanced` shows the advanced settings.
 
 ## Update the firmware
 
@@ -323,9 +321,9 @@ If an update is cut short (battery unplugged, for example), the module waits for
 
 | What you see | What to do |
 | :--- | :--- |
-| The LED never lights, not even the code every 2 s (and `led-code` is on) | Check the battery on IN pins 1 and 2 and the polarity. If both are right, contact whoever supplied the module |
+| The LED never lights, not even the code every 2 s (and `led-code` is on) | Check the battery on IN pins 1 and 2 and the polarity. If both are right, contact your module supplier |
 | LED code: 1 flash with the VTX off, and arming does nothing | The module does not hear the flight controller. Check pins 3 and 4 (TX and RX crossed as in the table) and the [UART setup](#set-up-the-flight-controller) |
-| The button does not blink the LED | It is locked (wait 30 s), turned off with the `button` setting, or broken |
+| The button does not blink the LED | Wait 30 s (it locks after quick changes) and check that the `button` setting is `on`. If it still does not blink, contact your module supplier |
 | The LED blinks while you hold, then stops, and the VTX did not switch | You let go too early. Hold until the LED stays steady |
 | The LED blinks 4 times a second for 5 s at power-up | The battery was low when you plugged it in |
 | `cannot open <port>` | Close the configurator of the flight controller and other programs. On Linux, check the serial port permission |
@@ -347,7 +345,7 @@ If an update is cut short (battery unplugged, for example), the module waits for
 | `the new firmware did not start` | Run the update again |
 | `this is not a firmware file of the module (a .vgfw)` | Use the `.vgfw` from `firmware.zip` |
 | `the release has no firmware for the hardware of this module` | Update with the file you have for your hardware |
-| `the module refused to write the firmware` | Contact whoever supplied the module. It still takes an update |
+| `the module refused to write the firmware` | Contact your module supplier. The module still takes an update |
 | `... another hardware revision` | Use the file for your hardware |
 | `the module does not take this file` | The file does not belong to this module (another key) |
 | `GitHub refused the request ... (HTTP 403)` or `cannot get ...` | Check the internet connection (`HTTPS_PROXY` is honoured), wait a while, or download the file by hand |

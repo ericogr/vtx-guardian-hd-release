@@ -63,7 +63,7 @@
 <circle cx="188" cy="340" r="7" fill="#212121"/>
 <rect x="16" y="24" width="560" height="128" rx="12" fill="#fff3cd" stroke="#e65100" stroke-width="3"/>
 <text x="36" y="58" font-size="22" text-anchor="start" font-weight="bold" fill="#bf360c">REQUIRED: a capacitor on the ESC battery pads</text>
-<text x="36" y="88" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">Low-ESR electrolytic, 100 µF or more (470 µF is better), 50 V</text>
+<text x="36" y="88" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">Low-ESR electrolytic, 470 µF, 50 V</text>
 <text x="36" y="114" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">+ to battery plus, − (the striped side) to battery minus</text>
 <text x="36" y="138" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">Short leads. Check the polarity: a reversed capacitor bursts.</text>
 <polyline points="188,152 188,262" fill="none" stroke="#e65100" stroke-width="3" stroke-dasharray="7 6"/>
@@ -85,11 +85,6 @@
 <text x="1068" y="486" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">TX</text>
 <text x="774" y="244" font-size="19" text-anchor="middle" font-weight="bold" fill="#1b5e20">IN</text>
 <text x="890" y="244" font-size="19" text-anchor="middle" font-weight="bold" fill="#1b5e20">OUT</text>
-<rect x="700" y="24" width="484" height="128" rx="12" fill="#fdecea" stroke="#c62828" stroke-width="3"/>
-<text x="720" y="58" font-size="22" text-anchor="start" font-weight="bold" fill="#b71c1c">No capacitor on the VTX side</text>
-<text x="720" y="88" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">Never add one between OUT and the VTX:</text>
-<text x="720" y="114" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">the module’s switch would have to charge it</text>
-<text x="720" y="138" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">at every switch-on.</text>
 <text x="16" y="566" font-size="19" text-anchor="start" font-weight="bold" fill="#1a1a1a">Both UART wires are required: flight controller TX to IN pin 3, flight controller RX to IN pin 4.</text>
 <text x="16" y="594" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">Pins are counted from 1. The names shown on the module are those printed on boards 0.3.0 and later.</text>
 <text x="16" y="622" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">OUT to the VTX is a straight cable. Check every wire with a multimeter before you connect the battery.</text>
