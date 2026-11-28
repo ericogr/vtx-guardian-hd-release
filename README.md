@@ -27,12 +27,12 @@ This repository holds the user guide and the downloads: the module's firmware an
 ## Before you buy or connect
 
 > [!WARNING]
-> The module passes the battery voltage straight to the VTX. A VTX that takes only up to 3S is **destroyed** on 4S or more.
+> **The module has no BEC (voltage regulator) for the VTX: it only passes its input supply, the battery voltage, on to the VTX.** Check the voltage your VTX accepts in its manufacturer's guide. A higher voltage **destroys** the VTX.
 
 | Rule | Limit |
 | :--- | :--- |
-| Battery | 2S to 6S. No high-voltage (HV) packs |
-| VTX input range | Must cover your battery, from full to empty. Confirm it in the manufacturer's documentation |
+| Battery | 2S to 6S. High-voltage (HV) packs: see below, **6S HV is not recommended** |
+| VTX input range | Must cover your battery, from full to empty. See the VTX manufacturer's guide |
 | Wires | Four: battery, ground, UART TX, UART RX. Nothing else goes through, **SBUS included** |
 | Capacitor on the battery | **Required**, see [Wiring](#wiring) |
 | Flight controller | INAV or Betaflight, according to the board revision (below). ArduPilot is not supported |
@@ -44,15 +44,11 @@ This repository holds the user guide and the downloads: the module's firmware an
 | INAV | 0.3.0 or newer |
 | Betaflight | **0.5.0 or newer.** Boards up to 0.4.0 do not work with Betaflight |
 
-**Before you connect, confirm the input voltage of your unit in the manufacturer's documentation.**
+**HV packs** charge to 4.35 V a cell or more:
 
-| VTX | Battery that fits |
-| :--- | :--- |
-| Walksnail Avatar HD Pro kit | 2S to 6S |
-| Walksnail Ascent Lite | 2S and 3S |
-| Walksnail Avatar Nano V3 | 2S and 3S |
-| DJI O3 Air Unit, DJI O4 Air Unit Pro | 3S to 6S (not 2S) |
-| DJI O4 Air Unit (not the Pro) | 2S and 3S |
+- **6S HV is not recommended:** fully charged, it is above the voltage the module is designed for.
+- Your VTX must accept the voltage of the fully charged pack.
+- Set [`cells`](#settings) to your cell count, so that the low-battery warning is right.
 
 With a **DJI** unit: confirm every pin of its harness in the manufacturer's documentation (battery voltage on its UART destroys it) and leave SBUS out of the module. The module cuts the power after the disarm: confirm in that documentation how the unit saves a recording, and set `disarm-delay` long enough for it.
 
@@ -325,7 +321,7 @@ If an update is cut short (battery unplugged, for example), the module waits for
 | LED code: 1 flash with the VTX off, and arming does nothing | The module does not hear the flight controller. Check pins 3 and 4 (TX and RX crossed as in the table) and the [UART setup](#set-up-the-flight-controller) |
 | The button does not blink the LED | Wait 30 s (it locks after quick changes) and check that the `button` setting is `on`. If it still does not blink, contact your module supplier |
 | The LED blinks while you hold, then stops, and the VTX did not switch | You let go too early. Hold until the LED stays steady |
-| The LED blinks 4 times a second for 5 s at power-up | The battery was low when you plugged it in |
+| The LED blinks 4 times a second for 5 s at power-up | The battery was low when you plugged it in. With an HV pack, set `cells` to your cell count |
 | `cannot open <port>` | Close the configurator of the flight controller and other programs. On Linux, check the serial port permission |
 | `nothing answers on this port` | Check the wires, the battery and that the VTX is off. If an earlier attempt left the flight controller in its CLI, power cycle it |
 | `the flight controller is armed` | Disarm it and take the propellers off |
