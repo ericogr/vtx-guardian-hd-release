@@ -2,6 +2,9 @@
 
 VTX Guardian HD is a small module that sits in line between a flight controller running stock **INAV** or **Betaflight** and a digital HD VTX. It **switches the VTX supply on when the aircraft arms and off 5 s after it disarms**, and a button switches it on and off by hand. The UART passes straight through, so the OSD keeps working.
 
+> [!IMPORTANT]
+> **The board revision decides which flight controller works:** INAV with revision **0.3.0 or newer**, Betaflight with revision **0.5.0 or newer**. See [Before you buy or connect](#before-you-buy-or-connect).
+
 <p align="center">
   <img src="images/module.png" alt="VTX Guardian HD: the IN connector for the flight controller, the OUT connector for the VTX, the button and the status LED" width="100%">
 </p>
@@ -34,9 +37,14 @@ This repository holds the user guide and the downloads: the module's firmware an
 | Capacitance on the VTX leads | About 28 µF at most (computed). **Add no capacitor between the module and the VTX** |
 | Wires | Four: battery, ground, UART TX, UART RX (3.3 V). Nothing else goes through, **SBUS included** |
 | Capacitor on the battery | **Required**, see [Wiring](#wiring) |
-| Flight controller | INAV or Betaflight. ArduPilot is not supported |
+| Flight controller | INAV or Betaflight, according to the board revision (below). ArduPilot is not supported |
 
-Betaflight support was written from its source code and tested on a computer, but **not yet on a real flight controller**.
+**Flight controller and board revision.** The revision is printed on the bottom of the board.
+
+| Flight controller | Board revision |
+| :--- | :--- |
+| INAV | 0.3.0 or newer |
+| Betaflight | **0.5.0 or newer.** Boards up to 0.4.0 do not work with Betaflight |
 
 | VTX | Battery that fits |
 | :--- | :--- |
@@ -109,7 +117,7 @@ On the **Ports** tab, for the UART wired to the module:
 | Firmware | Enable | Speed |
 | :--- | :--- | :--- |
 | INAV | **MSP-OSD** | MSP baud 115200 |
-| Betaflight | **MSP** and **VTX (MSP + DisplayPort)** | 115200 |
+| Betaflight (board 0.5.0 or newer) | **MSP** and **VTX (MSP + DisplayPort)** | 115200 |
 
 Set up the HD OSD as you would for your VTX without the module.
 
