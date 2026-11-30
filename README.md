@@ -9,7 +9,7 @@ VTX Guardian HD is a small module that sits in line between a flight controller 
   <img src="images/module.png" alt="VTX Guardian HD: the IN connector for the flight controller, the OUT connector for the VTX, the button and the status LED" width="100%">
 </p>
 
-*3D render of hardware 0.4.0. Boards of revisions 0.1.0 and 0.2.0 are larger (30 × 20 mm). The revision is printed on the bottom of the board.*
+*Illustration only: it does not represent the real board. Boards of revisions 0.1.0 and 0.2.0 are larger (30 × 20 mm). The revision is printed on the bottom of the board.*
 
 This repository holds the user guide and the downloads: the module's firmware and the two programs that configure and update it.
 
