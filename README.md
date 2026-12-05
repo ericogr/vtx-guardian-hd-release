@@ -92,7 +92,7 @@ Take the module's battery wire **from the flight controller**, as in the diagram
 | 3 | TX | RX | **RX** of the VTX |
 | 4 | RX | TX | **TX** of the VTX |
 
-Both connectors are JST-SH 1.0 mm with 4 pins, and a straight cable is used. Cable colours and pin orders differ between makers: **confirm the pin order of your VTX in the manufacturer's documentation and check every wire with a multimeter before you connect the battery.** Swapping battery and ground damages the electronics.
+Both connectors are JST-SH 1.0 mm, and a straight cable is used. Cable colours and pin orders differ between makers: **confirm the pin order of your VTX in the manufacturer's documentation and check every wire with a multimeter before you connect the battery.** Swapping battery and ground damages the electronics.
 
 ### Wire pads
 
