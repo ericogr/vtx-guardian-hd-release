@@ -33,7 +33,7 @@ This repository holds the user guide and the downloads: the module's firmware an
 | :--- | :--- |
 | Battery | 2S to 6S. High-voltage (HV) packs: see below, **6S HV is not recommended** |
 | VTX input range | Must cover your battery, from full to empty. See the VTX manufacturer's guide |
-| Wires | Four: battery, ground, UART TX, UART RX. Nothing else goes through, **SBUS included** |
+| Wires | Four are used: battery, ground, UART TX, UART RX. Pins 5 and 6 pass straight through (low-current signals only, never a supply); the module does not read them, **SBUS included** |
 | Capacitor on the battery | **Required**, see [Wiring](#wiring) |
 | Flight controller | INAV or Betaflight, according to the board revision (below). ArduPilot is not supported |
 
@@ -50,7 +50,7 @@ This repository holds the user guide and the downloads: the module's firmware an
 - Your VTX must accept the voltage of the fully charged pack.
 - Set [`cells`](#settings) to your cell count, so that the low-battery warning is right.
 
-With a **DJI** unit: confirm every pin of its harness in the manufacturer's documentation (battery voltage on its UART destroys it) and leave SBUS out of the module. The module cuts the power after the disarm: confirm in that documentation how the unit saves a recording, and set `disarm-delay` long enough for it.
+With a **DJI** unit: confirm every pin of its harness in the manufacturer's documentation (battery voltage on its UART destroys it) The module does not read SBUS: on a harness with a sixth wire, SBUS and its ground go through pins 5 and 6 of the module, straight from the VTX to the flight controller. The module cuts the power after the disarm: confirm in that documentation how the unit saves a recording, and set `disarm-delay` long enough for it.
 
 ## Wiring
 
@@ -72,31 +72,33 @@ Take the module's battery wire **from the flight controller**, as in the diagram
 
 ### Flight controller to IN
 
-**Count by pin number.** The names printed on the pads changed between revisions.
+**Count by pin number.**
 
-| IN pin | Printed on 0.3.0 and later | Printed on 0.1.0 and 0.2.0 | Connect to the flight controller |
-| :---: | :--- | :--- | :--- |
-| 1 | VBAT | VBAT | A **battery voltage** pad (not 5 V) |
-| 2 | GND | GND | GND |
-| 3 | RX | TX | **TX** of a free UART |
-| 4 | TX | RX | **RX** of the same UART |
+| IN pin | Printed | Connect to the flight controller |
+| :---: | :--- | :--- |
+| 1 | VBAT | A **battery voltage** pad (not 5 V) |
+| 2 | GND | GND |
+| 3 | RX | **TX** of a free UART |
+| 4 | TX | **RX** of the same UART |
+| 5, 6 | | Optional. Passed straight to OUT pins 5 and 6, which are not used by the module |
 
 **Both serial wires are required.** The module asks the flight controller whether it is armed (pin 4) and reads the answer (pin 3). The programs on your computer reach the module through the same two wires.
 
 ### OUT to the VTX
 
-| OUT pin | Printed on 0.3.0 and later | Printed on 0.1.0 and 0.2.0 | Goes to the VTX |
-| :---: | :--- | :--- | :--- |
-| 1 | VBAT | VBAT | Power input (switched by the module) |
-| 2 | GND | GND | GND |
-| 3 | TX | RX | **RX** of the VTX |
-| 4 | RX | TX | **TX** of the VTX |
+| OUT pin | Printed | Goes to the VTX |
+| :---: | :--- | :--- |
+| 1 | VBAT | Power input (switched by the module) |
+| 2 | GND | GND |
+| 3 | TX | **RX** of the VTX |
+| 4 | RX | **TX** of the VTX |
+| 5, 6 | | Optional. Passed straight to IN pins 5 and 6 |
 
-Both connectors are JST-SH 1.0 mm, and a straight cable is used. Cable colours and pin orders differ between makers: **confirm the pin order of your VTX in the manufacturer's documentation and check every wire with a multimeter before you connect the battery.** Swapping battery and ground damages the electronics.
+Both connectors are JST-SH 1.0 mm, 4 or 6 pins, and a straight cable is used. The JST-GH plug that some VTX harnesses use (1.25 mm, wider) does not fit: use an adapter cable or the wire pads. Cable colours and pin orders differ between makers: **confirm the pin order of your VTX in the manufacturer's documentation and check every wire with a multimeter before you connect the battery.** Swapping battery and ground damages the electronics.
 
 ### Wire pads
 
-On the bottom of the board each connector has four wire pads, wired to the same pins, if you prefer to solder. Use the connector **or** the pads, never both, and fix the wires with glue or heat-shrink.
+On the bottom of the board each connector has four wire pads, wired to pins 1 to 4 (pins 5 and 6 have none), if you prefer to solder. Use the connector **or** the pads, never both, and fix the wires with glue or heat-shrink.
 
 <p align="center">
   <img src="images/module-bottom.png" alt="Bottom of the board, revision 0.4.0: the wire pads of IN and OUT with their names" width="70%">
