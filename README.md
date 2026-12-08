@@ -136,20 +136,24 @@ A third change within 10 s is refused and **locks the button for 30 s** (no blin
 
 ### LED
 
-The LED is lit while the VTX has power. Every 2 s it shows a code: **N flashes** with the VTX off, **N dark gaps** with it on.
+The LED is lit while the VTX has power. It only says how things are; the details are in the [event history](#event-history).
 
-| VTX | N | Meaning |
-| :--- | :-: | :--- |
-| Off | 1 | No answer from the flight controller (check the [wiring](#wiring) and the [UART setup](#set-up-the-flight-controller)) |
-| Off | 2 | The flight controller answers; waiting for the arming |
-| Off | 3 | Armed, but switched off by the button |
-| On | 1 | Automatic mode |
-| On | 2 | Disarmed: about to switch off |
-| On | 3 | Flight controller silent: the VTX is kept on |
-| On | 4 | Switched on by the button |
-| On | 5 | Waiting for the VTX to talk |
+| LED | Meaning |
+| :--- | :--- |
+| Dark, 1 flash every 2 s | VTX off and the flight controller answers: waiting for the arming (or switched off by the button until the next arming) |
+| Dark, 2 flashes every 2 s | VTX off and nothing heard from the flight controller (check the [wiring](#wiring) and the [UART setup](#set-up-the-flight-controller)) |
+| Lit, steady | VTX on, as it should be: armed, about to switch off after a disarm, switched on by the button, or still starting up |
+| Lit, blinking once a second | VTX on and worth a look: the flight controller has gone quiet (the VTX is kept on), or the VTX has not talked to the flight controller for 30 s |
+
+While a program holds the flight controller in serial passthrough the module hears nothing from it, so it shows the 2 flashes.
 
 **Low battery:** if the pack is low when you plug it in (3.50 V a cell or less), the LED blinks 4 times a second for 5 s. The pack is judged only then; in flight, watch the battery on your OSD.
+
+### Event history
+
+The module remembers the last 16 things it saw or did, each with the time since it started: when the VTX switched on and off and why (the arming, the button, the power-up setting, the end of the disarm delay), when the flight controller was first heard, answered with its status, went quiet and came back, whether the VTX talked to the flight controller after a switch-on and how many seconds it took (or did not in time), button presses it refused, and a low battery at power-up. The same thing twice in a row counts once more instead of making a new line.
+
+Read it with `vtx-guardian-hd-cli log` or the **Events** card of the configurator, after the flight, with the VTX off: the module answers only then. The history lives in the module's memory and starts over when the module is powered up or restarted by a program (a change of settings, an update).
 
 ## Install the programs
 
@@ -228,7 +232,7 @@ Only the module's behaviour changes; the firmware stays.
 ### With the configurator
 
 1. Choose the serial port and press **Connect**. Leave *INAV UART* empty unless the program asks you to choose a UART.
-2. The **Module** tab shows what the module is: versions, hardware, battery.
+2. The **Module** tab shows what the module is: versions, hardware, battery and what it is doing. Its **Events** card reads the [event history](#event-history).
 3. On the **Settings** tab, type a value or choose a word, then press **Apply**. Nothing is written before that. **Reset all** goes back to the defaults. The same tab calibrates the battery reading and saves or loads a settings file.
 4. Press **Disconnect** when you are done.
 
@@ -237,6 +241,7 @@ Only the module's behaviour changes; the firmware stays.
 ```bash
 vtx-guardian-hd-cli ports                               # the serial ports of the computer
 vtx-guardian-hd-cli info                                # what the module is
+vtx-guardian-hd-cli log                                 # what the module has done: the event history, oldest first
 vtx-guardian-hd-cli config list                         # every setting, its value and what it takes
 vtx-guardian-hd-cli config get disarm-delay
 vtx-guardian-hd-cli config set disarm-delay=10 cells=4  # change one or several
@@ -257,7 +262,7 @@ vtx-guardian-hd-cli config restart                      # newer than 0.2.0: run 
 
 `--help` on any command lists the same.
 
-`info` shows the firmware and bootloader versions, the chip's unique number, your hardware, why the module last restarted and how long ago, whether a change of settings is waiting, the battery voltage and cell count, and the module's own 3.3 V supply. It changes nothing.
+`info` shows the firmware and bootloader versions, the chip's unique number, your hardware, why the module last restarted and how long ago, whether a change of settings is waiting, the battery voltage and cell count, the module's own 3.3 V supply, and what the module is doing (its state, with what the LED shows for it). It changes nothing.
 
 `calibrate` needs the module powered by the battery you measure, with the multimeter on its leads.
 
@@ -275,7 +280,7 @@ After a change the program restarts the module so that it runs the new values. I
 | `soft-start` | `on` | `off`, `on` | Ease the VTX supply in. Leave it on. Only with firmware newer than 0.1.1 |
 | `button` | `on` | `off`, `on` | The manual button |
 | `button-hold` | 2000 ms | 100 to 5000 ms | How long to hold the button |
-| `led-code` | `on` | `off`, `on` | The blink code of the LED |
+| `led-code` | `on` | `off`, `on` | The flashes and the blink of the LED |
 | `low-pack-alarm` | `on` | `off`, `on` | The fast blink for a low pack at power-up |
 | `cells` | `auto` | 2 to 6, or `auto` | Number of cells |
 | `cell-low` | 3500 mV | 3000 to 4000 mV | Voltage per cell at or below which the pack is low |
@@ -319,8 +324,9 @@ If an update is cut short (battery unplugged, for example), the module waits for
 
 | What you see | What to do |
 | :--- | :--- |
-| The LED never lights, not even the code every 2 s (and `led-code` is on) | Check the battery on IN pins 1 and 2 and the polarity. If both are right, contact your module supplier |
-| LED code: 1 flash with the VTX off, and arming does nothing | The module does not hear the flight controller. Check pins 3 and 4 (TX and RX crossed as in the table) and the [UART setup](#set-up-the-flight-controller) |
+| The LED never lights, not even the flashes every 2 s (and `led-code` is on) | Check the battery on IN pins 1 and 2 and the polarity. If both are right, contact your module supplier |
+| The LED flashes twice with the VTX off, and arming does nothing | The module does not hear the flight controller. Check pins 3 and 4 (TX and RX crossed as in the table) and the [UART setup](#set-up-the-flight-controller). It is also what you see while a program holds the flight controller in passthrough |
+| The LED blinks once a second with the VTX on | Switch the VTX off (hold the button) and read the [event history](#event-history): it says whether the flight controller went quiet or the VTX did not talk to it |
 | The button does not blink the LED | Wait 30 s (it locks after quick changes) and check that the `button` setting is `on`. If it still does not blink, contact your module supplier |
 | The LED blinks while you hold, then stops, and the VTX did not switch | You let go too early. Hold until the LED stays steady |
 | The LED blinks 4 times a second for 5 s at power-up | The battery was low when you plugged it in. With an HV pack, set `cells` to your cell count |
