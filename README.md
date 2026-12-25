@@ -1,6 +1,6 @@
 # VTX Guardian HD
 
-VTX Guardian HD is a small module that sits in line between a flight controller running stock **INAV** or **Betaflight** and a digital HD VTX. It **switches the VTX supply on when the aircraft arms and off 5 s after it disarms**, and a button switches it on and off by hand. The UART passes straight through, so the OSD keeps working.
+VTX Guardian HD is a small module that sits in line between a flight controller running **INAV** or **Betaflight** (**ArduPilot** is experimental) and a digital HD VTX. It **switches the VTX supply on when the aircraft arms and off 5 s after it disarms**, and a button switches it on and off by hand. The UART passes straight through, so the OSD keeps working.
 
 <p align="center">
   <img src="images/module.png" alt="VTX Guardian HD: the IN connector for the flight controller, the OUT connector for the VTX, the button and the status LED" width="100%">
@@ -32,7 +32,7 @@ This repository holds the user guide and the downloads: the module's firmware an
 | VTX input range | Must cover your battery, from full to empty. See the VTX manufacturer's guide |
 | Wires | Four are used: battery, ground, UART TX, UART RX. Pins 5 and 6 pass straight through (low-current signals only, never a supply); the module does not read them, **SBUS included** |
 | Capacitor on the battery | **Required**, see [Wiring](#wiring) |
-| Flight controller | INAV or Betaflight. ArduPilot is experimental: set `SERIALn_PROTOCOL = 42` and `OSD_TYPE = 5`. It was tested on the bench without a VTX, and the programs do not reach the module through it yet (use a USB-serial adapter). A motor test counts as armed and switches the VTX on: keep the antenna connected |
+| Flight controller | INAV or Betaflight. ArduPilot is experimental: set `SERIALn_PROTOCOL = 42` and `OSD_TYPE = 5`. It was tested on the bench without a VTX, and the programs reach the module through it from version 0.3.0 on. A motor test counts as armed and switches the VTX on: keep the antenna connected |
 
 **HV packs** charge to 4.35 V a cell or more:
 
@@ -104,6 +104,8 @@ On the **Ports** tab, for the UART wired to the module:
 | :--- | :--- | :--- |
 | INAV | **MSP-OSD** | MSP baud 115200 |
 | Betaflight | **MSP** and **VTX (MSP + DisplayPort)** | 115200 |
+
+ArduPilot has no Ports tab: set the parameters `SERIALn_PROTOCOL = 42` (n is the serial port wired to the module) and `OSD_TYPE = 5`, and restart the flight controller.
 
 Set up the HD OSD as you would for your VTX without the module.
 
@@ -193,7 +195,7 @@ The examples below call the command line `vtx-guardian-hd-cli`: rename your file
 Before either way:
 
 1. **Propellers off.**
-2. **Close INAV Configurator or Betaflight Configurator** and anything else using the serial port.
+2. **Close INAV Configurator, Betaflight Configurator or your ArduPilot ground station** and anything else using the serial port.
 3. **Plug the battery in:** USB alone does not power the module.
 4. **VTX off** (hold the button if it is on). With the VTX on, the module ignores the computer.
 
@@ -218,7 +220,7 @@ Only the module's behaviour changes; the firmware stays.
 
 ### With the configurator
 
-1. Choose the serial port and press **Connect**. Leave *INAV UART* empty unless the program asks you to choose a UART.
+1. Choose the serial port and press **Connect**. Leave *Flight controller UART* empty unless the program asks you to choose a UART.
 2. The **Module** tab shows what the module is: versions, hardware, battery and what it is doing. Its **Events** card reads the [event history](#event-history).
 3. On the **Settings** tab, type a value or choose a word, then press **Apply**. Nothing is written before that. **Reset all** goes back to the defaults. The same tab calibrates the battery reading and saves or loads a settings file.
 4. Press **Disconnect** when you are done.
@@ -242,7 +244,7 @@ vtx-guardian-hd-cli config restart                      # run changes written wi
 | Option | Does |
 | :--- | :--- |
 | `--port <PORT>` | The serial port of the flight controller or of the adapter. Needed when there are several |
-| `--uart <N>` | The flight controller UART wired to the module. Needed when several have the VTX function |
+| `--uart <N>` | The flight controller UART wired to the module, by its number: `4` is UART4 (in ArduPilot, `SERIAL4`). Needed when several have the VTX function |
 | `--no-restart` | On `set`, `reset`, `import` and `calibrate`: write without restarting the module |
 | `--keep-passthrough` | Leave the flight controller in passthrough at the end (until you power cycle it) |
 | `-v`, `--verbose` | Show each step |
@@ -253,7 +255,7 @@ vtx-guardian-hd-cli config restart                      # run changes written wi
 
 `calibrate` needs the module powered by the battery you measure, with the multimeter on its leads.
 
-After a change the program restarts the module so that it runs the new values. If it says they apply at the next power-up, unplug the battery and plug it in again. A settings file may name only some of the settings; `import` checks the whole file first and writes nothing if anything is wrong. The file holds `battery-cal`, the calibration of **that** module: delete the line before you load the file into another one.
+After a change the program restarts the module so that it runs the new values. A settings file may name only some of the settings; `import` checks the whole file first and writes nothing if anything is wrong. The file holds `battery-cal`, the calibration of **that** module: delete the line before you load the file into another one.
 
 ### Settings
 
@@ -273,7 +275,7 @@ After a change the program restarts the module so that it runs the new values. I
 | `cell-low` | 3500 mV | 3000 to 4000 mV | Voltage per cell at or below which the pack is low |
 | `cell-detect` | 4250 mV | 4000 to 4600 mV | Voltage per cell used to count the cells |
 | `battery-cal` | 0 | -50 to 50 per mille | Correction of the voltage reading (use `calibrate`) |
-| `status-request` | `auto` | `auto`, `v1`, `v2` | How the flight controller is asked. With Betaflight keep `auto` or `v1` |
+| `status-request` | `auto` | `auto`, `v1`, `v2` | How the flight controller is asked. With Betaflight or ArduPilot keep `auto` or `v1` |
 
 `config list --advanced` shows the advanced settings.
 
@@ -321,10 +323,11 @@ If an update is cut short (battery unplugged, for example), the module waits for
 | `nothing answers on this port` | Check the wires, the battery and that the VTX is off. If an earlier attempt left the flight controller in its CLI, power cycle it |
 | `the flight controller is armed` | Disarm it and take the propellers off |
 | `no UART of the flight controller has the ... function` | Enable it on the UART wired to the module, or give that UART with `--uart` |
-| `UARTs [...] have the ... function` | Several UARTs have it: choose with `--uart` |
+| `UART ... and UART ... have the ... function` | Several UARTs have it: choose one with `--uart` and its number |
 | `... not at 115200` | In INAV's Ports tab, set the MSP baud of that UART to 115200 |
 | `... did not leave the serial passthrough` | Power cycle the flight controller |
-| `only INAV and Betaflight are supported`, or `... does not answer as Betaflight does` | Another firmware: connect to the module directly, with a USB-serial adapter |
+| `only INAV, Betaflight and ArduPilot are supported`, or `... it does not answer as ... does` | Another firmware: connect to the module directly, with a USB-serial adapter |
+| `this ArduPilot does not answer SERIAL_CONTROL` | A custom build without that message: connect to the module directly, with a USB-serial adapter |
 | `... is in serial passthrough but the module does not answer behind it` | Check that the VTX is off and that the UART is the one wired to the module (`--uart`) |
 | `the module did not restart into the bootloader` | The VTX is on. Hold the button to switch it off and update again |
 | `the module does not answer the settings requests` | Switch the VTX off and check the wires |
