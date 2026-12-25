@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="Arial, Helvetica, sans-serif">
+<title>Bottom of the module: the four wire pads of OUT on the left and of IN on the right, each with its name, and the two PROG pads</title>
+<rect width="1200" height="660" rx="24" fill="#0c1624"/>
+<text x="600" y="50" font-size="24" text-anchor="middle" font-weight="bold" fill="#f3f6fa">Bottom of the module</text>
+<rect x="190" y="84" width="820" height="480" rx="26" fill="#0b5a46" stroke="#9dffd6" stroke-opacity="0.45" stroke-width="2"/>
+<rect x="204" y="98" width="792" height="452" rx="16" fill="none" stroke="#17916f" stroke-width="4"/>
+<rect x="520" y="150" width="96" height="44" rx="6" fill="#0a4a3a" stroke="#17916f" stroke-width="2"/>
+<rect x="660" y="150" width="96" height="44" rx="6" fill="#0a4a3a" stroke="#17916f" stroke-width="2"/>
+<rect x="480" y="250" width="44" height="92" rx="6" fill="#0a4a3a" stroke="#17916f" stroke-width="2"/>
+<rect x="700" y="270" width="44" height="92" rx="6" fill="#0a4a3a" stroke="#17916f" stroke-width="2"/>
+<rect x="560" y="240" width="104" height="130" rx="8" fill="#0a4a3a" stroke="#17916f" stroke-width="2"/>
+<rect x="262" y="148" width="76" height="330" rx="6" fill="none" stroke="#eef3ec" stroke-width="3"/>
+<rect x="862" y="148" width="76" height="330" rx="6" fill="none" stroke="#eef3ec" stroke-width="3"/>
+<text x="300" y="526" font-size="32" text-anchor="middle" font-weight="bold" fill="#eef3ec">OUT</text>
+<text x="900" y="526" font-size="32" text-anchor="middle" font-weight="bold" fill="#eef3ec">IN</text>
+<polyline points="172,190 278,190" fill="none" stroke="#4c9bf5" stroke-width="9" stroke-linecap="round"/>
+<circle cx="300" cy="190" r="24" fill="#f2c45c"/>
+<circle cx="300" cy="190" r="6" fill="#0b5a46"/>
+<text x="352" y="200" font-size="28" font-weight="bold" fill="#eef3ec">RX</text><text x="402" y="198" font-size="19" fill="#8fb8a9">4</text>
+<text x="158" y="197" font-size="20" text-anchor="end" font-weight="bold" fill="#f3f6fa">VTX TX</text>
+<polyline points="172,272 278,272" fill="none" stroke="#3ddc97" stroke-width="9" stroke-linecap="round"/>
+<circle cx="300" cy="272" r="24" fill="#f2c45c"/>
+<circle cx="300" cy="272" r="6" fill="#0b5a46"/>
+<text x="352" y="282" font-size="28" font-weight="bold" fill="#eef3ec">TX</text><text x="402" y="280" font-size="19" fill="#8fb8a9">3</text>
+<text x="158" y="279" font-size="20" text-anchor="end" font-weight="bold" fill="#f3f6fa">VTX RX</text>
+<polyline points="172,354 278,354" fill="none" stroke="#5b6572" stroke-width="9" stroke-linecap="round"/>
+<circle cx="300" cy="354" r="24" fill="#f2c45c"/>
+<circle cx="300" cy="354" r="6" fill="#0b5a46"/>
+<text x="352" y="364" font-size="28" font-weight="bold" fill="#eef3ec">B-</text><text x="402" y="362" font-size="19" fill="#8fb8a9">2</text>
+<text x="158" y="361" font-size="20" text-anchor="end" font-weight="bold" fill="#f3f6fa">VTX GND</text>
+<polyline points="172,436 278,436" fill="none" stroke="#ff8a3d" stroke-width="9" stroke-linecap="round"/>
+<rect x="276" y="412" width="48" height="48" rx="3" fill="#f2c45c"/>
+<circle cx="300" cy="436" r="6" fill="#0b5a46"/>
+<text x="352" y="446" font-size="28" font-weight="bold" fill="#eef3ec">B+</text><text x="402" y="444" font-size="19" fill="#8fb8a9">1</text>
+<text x="158" y="443" font-size="20" text-anchor="end" font-weight="bold" fill="#f3f6fa">VTX power</text>
+<polyline points="922,190 1028,190" fill="none" stroke="#e5484d" stroke-width="9" stroke-linecap="round"/>
+<rect x="876" y="166" width="48" height="48" rx="3" fill="#f2c45c"/>
+<circle cx="900" cy="190" r="6" fill="#0b5a46"/>
+<text x="848" y="200" font-size="28" text-anchor="end" font-weight="bold" fill="#eef3ec">B+</text><text x="798" y="198" font-size="19" text-anchor="end" fill="#8fb8a9">1</text>
+<text x="1042" y="197" font-size="20" font-weight="bold" fill="#f3f6fa">Battery</text>
+<polyline points="922,272 1028,272" fill="none" stroke="#5b6572" stroke-width="9" stroke-linecap="round"/>
+<circle cx="900" cy="272" r="24" fill="#f2c45c"/>
+<circle cx="900" cy="272" r="6" fill="#0b5a46"/>
+<text x="848" y="282" font-size="28" text-anchor="end" font-weight="bold" fill="#eef3ec">B-</text><text x="798" y="280" font-size="19" text-anchor="end" fill="#8fb8a9">2</text>
+<text x="1042" y="279" font-size="20" font-weight="bold" fill="#f3f6fa">GND</text>
+<polyline points="922,354 1028,354" fill="none" stroke="#3ddc97" stroke-width="9" stroke-linecap="round"/>
+<circle cx="900" cy="354" r="24" fill="#f2c45c"/>
+<circle cx="900" cy="354" r="6" fill="#0b5a46"/>
+<text x="848" y="364" font-size="28" text-anchor="end" font-weight="bold" fill="#eef3ec">RX</text><text x="798" y="362" font-size="19" text-anchor="end" fill="#8fb8a9">3</text>
+<text x="1042" y="361" font-size="20" font-weight="bold" fill="#f3f6fa">FC TX</text>
+<polyline points="922,436 1028,436" fill="none" stroke="#4c9bf5" stroke-width="9" stroke-linecap="round"/>
+<circle cx="900" cy="436" r="24" fill="#f2c45c"/>
+<circle cx="900" cy="436" r="6" fill="#0b5a46"/>
+<text x="848" y="446" font-size="28" text-anchor="end" font-weight="bold" fill="#eef3ec">TX</text><text x="798" y="444" font-size="19" text-anchor="end" fill="#8fb8a9">4</text>
+<text x="1042" y="443" font-size="20" font-weight="bold" fill="#f3f6fa">FC RX</text>
+<rect x="470" y="432" width="260" height="96" rx="6" fill="none" stroke="#eef3ec" stroke-opacity="0.6" stroke-width="3"/>
+<circle cx="520" cy="480" r="20" fill="#f2c45c" opacity="0.45"/>
+<circle cx="580" cy="480" r="20" fill="#f2c45c" opacity="0.45"/>
+<text x="620" y="474" font-size="22" font-weight="bold" fill="#eef3ec">PROG</text><text x="620" y="500" font-size="17" fill="#ff9d9d">do not solder</text>
+<text x="600" y="598" font-size="19" text-anchor="middle" fill="#a6b3c4">The square pad is pin 1. FC: flight controller.</text>
+<text x="600" y="628" font-size="19" text-anchor="middle" fill="#a6b3c4">Generic drawing: go by the names printed on your board, not by the exact positions.</text>
+</svg>

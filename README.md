@@ -2,14 +2,11 @@
 
 VTX Guardian HD is a small module that sits in line between a flight controller running stock **INAV** or **Betaflight** and a digital HD VTX. It **switches the VTX supply on when the aircraft arms and off 5 s after it disarms**, and a button switches it on and off by hand. The UART passes straight through, so the OSD keeps working.
 
-> [!IMPORTANT]
-> **The board revision decides which flight controller works:** INAV with revision **0.3.0 or newer**, Betaflight with revision **0.5.0 or newer**. See [Before you buy or connect](#before-you-buy-or-connect).
-
 <p align="center">
   <img src="images/module.png" alt="VTX Guardian HD: the IN connector for the flight controller, the OUT connector for the VTX, the button and the status LED" width="100%">
 </p>
 
-*Illustration only: it does not represent the real board. Boards of revisions 0.1.0 and 0.2.0 are larger (30 × 20 mm). The revision is printed on the bottom of the board.*
+*Illustration only: the connectors, the button and the LED are where the module has them, the other parts are not the real ones.*
 
 This repository holds the user guide and the downloads: the module's firmware and the two programs that configure and update it.
 
@@ -35,14 +32,7 @@ This repository holds the user guide and the downloads: the module's firmware an
 | VTX input range | Must cover your battery, from full to empty. See the VTX manufacturer's guide |
 | Wires | Four are used: battery, ground, UART TX, UART RX. Pins 5 and 6 pass straight through (low-current signals only, never a supply); the module does not read them, **SBUS included** |
 | Capacitor on the battery | **Required**, see [Wiring](#wiring) |
-| Flight controller | INAV or Betaflight, according to the board revision (below). ArduPilot is not supported |
-
-**Flight controller and board revision.** The revision is printed on the bottom of the board.
-
-| Flight controller | Board revision |
-| :--- | :--- |
-| INAV | 0.3.0 or newer |
-| Betaflight | **0.5.0 or newer.** Boards up to 0.4.0 do not work with Betaflight |
+| Flight controller | INAV or Betaflight. ArduPilot is experimental: set `SERIALn_PROTOCOL = 42` and `OSD_TYPE = 5`. It was tested on the bench without a VTX, and the programs do not reach the module through it yet (use a USB-serial adapter). A motor test counts as armed and switches the VTX on: keep the antenna connected |
 
 **HV packs** charge to 4.35 V a cell or more:
 
@@ -50,7 +40,7 @@ This repository holds the user guide and the downloads: the module's firmware an
 - Your VTX must accept the voltage of the fully charged pack.
 - Set [`cells`](#settings) to your cell count, so that the low-battery warning is right.
 
-With a **DJI** unit: confirm every pin of its harness in the manufacturer's documentation (battery voltage on its UART destroys it) The module does not read SBUS: on a harness with a sixth wire, SBUS and its ground go through pins 5 and 6 of the module, straight from the VTX to the flight controller. The module cuts the power after the disarm: confirm in that documentation how the unit saves a recording, and set `disarm-delay` long enough for it.
+With a **DJI** unit: confirm every pin of its harness in the manufacturer's documentation (battery voltage on its UART destroys it). The module does not read SBUS: on a harness with a sixth wire, SBUS and its ground go through pins 5 and 6 of the module, straight from the VTX to the flight controller. The module cuts the power after the disarm: confirm in that documentation how the unit saves a recording, and set `disarm-delay` long enough for it.
 
 ## Wiring
 
@@ -72,12 +62,12 @@ Take the module's battery wire **from the flight controller**, as in the diagram
 
 ### Flight controller to IN
 
-**Count by pin number.**
+**Count by pin number.** The names are printed on the bottom of the board, beside the [wire pads](#wire-pads).
 
 | IN pin | Printed | Connect to the flight controller |
 | :---: | :--- | :--- |
-| 1 | VBAT | A **battery voltage** pad (not 5 V) |
-| 2 | GND | GND |
+| 1 | B+ | A **battery voltage** pad (not 5 V) |
+| 2 | B- | GND |
 | 3 | RX | **TX** of a free UART |
 | 4 | TX | **RX** of the same UART |
 | 5, 6 | | Optional. Passed straight to OUT pins 5 and 6, which are not used by the module |
@@ -88,8 +78,8 @@ Take the module's battery wire **from the flight controller**, as in the diagram
 
 | OUT pin | Printed | Goes to the VTX |
 | :---: | :--- | :--- |
-| 1 | VBAT | Power input (switched by the module) |
-| 2 | GND | GND |
+| 1 | B+ | Power input (switched by the module) |
+| 2 | B- | GND |
 | 3 | TX | **RX** of the VTX |
 | 4 | RX | **TX** of the VTX |
 | 5, 6 | | Optional. Passed straight to IN pins 5 and 6 |
@@ -101,10 +91,10 @@ Both connectors are JST-SH 1.0 mm, 4 or 6 pins, and a straight cable is used. Th
 On the bottom of the board each connector has four wire pads, wired to pins 1 to 4 (pins 5 and 6 have none), if you prefer to solder. Use the connector **or** the pads, never both, and fix the wires with glue or heat-shrink.
 
 <p align="center">
-  <img src="images/module-bottom.png" alt="Bottom of the board, revision 0.4.0: the wire pads of IN and OUT with their names" width="70%">
+  <img src="images/wire-pads.svg" alt="Bottom of the module, generic drawing. OUT pads: RX to VTX TX, TX to VTX RX, B- to VTX GND, B+ to VTX power. IN pads: B+ to battery, B- to GND, RX to flight controller TX, TX to flight controller RX. The PROG pads are not to be soldered" width="85%">
 </p>
 
-*Bottom of revision 0.4.0. On revisions 0.1.0 and 0.2.0 the pads are holes and look different. Do not solder to the two round `PROG` pads.*
+*Generic drawing: go by the names printed on your board. Do not solder to the two round `PROG` pads (`SWIO` and `GND`).*
 
 ### Set up the flight controller
 
@@ -113,7 +103,7 @@ On the **Ports** tab, for the UART wired to the module:
 | Firmware | Enable | Speed |
 | :--- | :--- | :--- |
 | INAV | **MSP-OSD** | MSP baud 115200 |
-| Betaflight (board 0.5.0 or newer) | **MSP** and **VTX (MSP + DisplayPort)** | 115200 |
+| Betaflight | **MSP** and **VTX (MSP + DisplayPort)** | 115200 |
 
 Set up the HD OSD as you would for your VTX without the module.
 
@@ -161,9 +151,6 @@ There are two programs. They do the same things through the module's serial wire
 
 - **The configurator** (`vtx-guardian-hd-gui`): a window.
 - **The command line** (`vtx-guardian-hd-cli`).
-
-> [!NOTE]
-> Download the newest release. **Configurator 0.1.0 and command line 0.2.0 are older than firmware 0.1.x:** the configurator cannot change its settings, the command line cannot export or import them and shows the button hold time under an old name (`off-presses`), and neither supports Betaflight.
 
 1. Open [**Releases**](https://github.com/ericogr/vtx-guardian-hd-release/releases) and pick the newest `gui-v...` (configurator) or `cli-v...` (command line).
 2. Download the file for your computer, and `SHA256SUMS`:
@@ -249,14 +236,14 @@ vtx-guardian-hd-cli config reset disarm-delay           # back to the default (o
 vtx-guardian-hd-cli config calibrate --voltage 16.8     # what your multimeter reads on the battery
 vtx-guardian-hd-cli config export my-module.cfg         # save the settings (--force overwrites)
 vtx-guardian-hd-cli config import my-module.cfg         # load them (--dry-run only shows the changes)
-vtx-guardian-hd-cli config restart                      # newer than 0.2.0: run changes written with --no-restart
+vtx-guardian-hd-cli config restart                      # run changes written with --no-restart
 ```
 
 | Option | Does |
 | :--- | :--- |
 | `--port <PORT>` | The serial port of the flight controller or of the adapter. Needed when there are several |
 | `--uart <N>` | The flight controller UART wired to the module. Needed when several have the VTX function |
-| `--no-restart` | Newer than 0.2.0. On `set`, `reset`, `import` and `calibrate`: write without restarting the module |
+| `--no-restart` | On `set`, `reset`, `import` and `calibrate`: write without restarting the module |
 | `--keep-passthrough` | Leave the flight controller in passthrough at the end (until you power cycle it) |
 | `-v`, `--verbose` | Show each step |
 
@@ -277,7 +264,7 @@ After a change the program restarts the module so that it runs the new values. I
 | `auto-switch` | `on` | `off`, `on` | Switch with the arming. Off: only the button switches |
 | `power-up-on` | `off` | `off`, `on` | Switch the VTX on at power-up (needs `button` on). Hold the button before you update or configure |
 | `vtx-check` | 30 s | 10 to 120 s, or `off` | Time the VTX has to talk to the flight controller |
-| `soft-start` | `on` | `off`, `on` | Ease the VTX supply in. Leave it on. Only with firmware newer than 0.1.1 |
+| `soft-start` | `on` | `off`, `on` | Ease the VTX supply in. Leave it on |
 | `button` | `on` | `off`, `on` | The manual button |
 | `button-hold` | 2000 ms | 100 to 5000 ms | How long to hold the button |
 | `led-code` | `on` | `off`, `on` | The flashes and the blink of the LED |
@@ -340,11 +327,10 @@ If an update is cut short (battery unplugged, for example), the module waits for
 | `only INAV and Betaflight are supported`, or `... does not answer as Betaflight does` | Another firmware: connect to the module directly, with a USB-serial adapter |
 | `... is in serial passthrough but the module does not answer behind it` | Check that the VTX is off and that the UART is the one wired to the module (`--uart`) |
 | `the module did not restart into the bootloader` | The VTX is on. Hold the button to switch it off and update again |
-| `the module does not answer the settings requests` | Switch the VTX off, check the wires, or update the firmware |
+| `the module does not answer the settings requests` | Switch the VTX off and check the wires |
 | After a change, the module does not answer | With `power-up-on` the VTX comes on at the restart: hold the button to switch it off. Otherwise unplug the battery, plug it in and run `info` |
-| `this firmware has no setting number ...` | The program is newer than the firmware: update the firmware |
 | `the module refused the value of setting ...` | The value is out of range: `config list` shows what each setting takes |
-| `the settings of the module are of layout ...` | The program and the firmware are of different ages: get the newest of both |
+| `the settings of the module are of layout ...`, or `this firmware has no setting number ...` | [Update the firmware](#update-the-firmware) and use the newest program |
 | `the module is in its bootloader and has no firmware to configure` | Run the update first |
 | `the new firmware did not start` | Run the update again |
 | `this is not a firmware file of the module (a .vgfw)` | Use the `.vgfw` from `firmware.zip` |
@@ -360,7 +346,7 @@ If an update is cut short (battery unplugged, for example), the module waits for
 | :--- | :--- |
 | `gui-v<version>` | The configurator for each computer, and `SHA256SUMS` |
 | `cli-v<version>` | The command line for each computer, and `SHA256SUMS` |
-| `firmware-v<version>` | `firmware.zip`, with the update file `vtx-guardian-hd-<hardware>.vgfw` (today `hw000`, for hardware 0.x) |
+| `firmware-v<version>` | `firmware.zip`, with the update file `vtx-guardian-hd-<hardware>.vgfw` (`hw000`) |
 
 ## License
 

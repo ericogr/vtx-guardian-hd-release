@@ -71,12 +71,12 @@
 <text x="598" y="346" font-size="18" text-anchor="end" font-weight="bold" fill="#1a1a1a">GND</text>
 <text x="598" y="416" font-size="18" text-anchor="end" font-weight="bold" fill="#1a1a1a">UART TX</text>
 <text x="598" y="486" font-size="18" text-anchor="end" font-weight="bold" fill="#1a1a1a">UART RX</text>
-<text x="730" y="276" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">1  VBAT</text>
-<text x="730" y="346" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">2  GND</text>
+<text x="730" y="276" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">1  B+</text>
+<text x="730" y="346" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">2  B-</text>
 <text x="730" y="416" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">3  RX</text>
 <text x="730" y="486" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">4  TX</text>
-<text x="934" y="276" font-size="18" text-anchor="end" font-weight="bold" fill="#1a1a1a">VBAT  1</text>
-<text x="934" y="346" font-size="18" text-anchor="end" font-weight="bold" fill="#1a1a1a">GND  2</text>
+<text x="934" y="276" font-size="18" text-anchor="end" font-weight="bold" fill="#1a1a1a">B+  1</text>
+<text x="934" y="346" font-size="18" text-anchor="end" font-weight="bold" fill="#1a1a1a">B-  2</text>
 <text x="934" y="416" font-size="18" text-anchor="end" font-weight="bold" fill="#1a1a1a">TX  3</text>
 <text x="934" y="486" font-size="18" text-anchor="end" font-weight="bold" fill="#1a1a1a">RX  4</text>
 <text x="1068" y="276" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a">Power</text>
@@ -86,7 +86,7 @@
 <text x="774" y="244" font-size="19" text-anchor="middle" font-weight="bold" fill="#1b5e20">IN</text>
 <text x="890" y="244" font-size="19" text-anchor="middle" font-weight="bold" fill="#1b5e20">OUT</text>
 <text x="16" y="566" font-size="19" text-anchor="start" font-weight="bold" fill="#1a1a1a">Both UART wires are required: flight controller TX to IN pin 3, flight controller RX to IN pin 4.</text>
-<text x="16" y="594" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">Pins are counted from 1. The names shown on the module are those printed on boards 0.3.0 and later.</text>
+<text x="16" y="594" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">Pins are counted from 1. The names shown on the module are those printed on the bottom of the board.</text>
 <text x="16" y="622" font-size="18" text-anchor="start" font-weight="normal" fill="#1a1a1a">OUT to the VTX is a straight cable. Check every wire with a multimeter before you connect the battery.</text>
 <polyline points="16,645 50,645" fill="none" stroke="#c62828" stroke-width="7"/>
 <text x="60" y="651" font-size="16" text-anchor="start" font-weight="normal" fill="#1a1a1a">battery</text>
